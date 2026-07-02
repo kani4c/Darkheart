@@ -1,9 +1,10 @@
 //Script courtesy of @Brogrammer1 on YouTube
 
+using Mono.Cecil.Cil;
 using System.Collections;
 
 using System.Collections.Generic;
-
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -16,9 +17,9 @@ public class playerMovement : MonoBehaviour
 
     public Camera playerCamera;
 
-    public float walkSpeed = 6f;
+    public Object player; //May be of use later? Could remove
 
-    public float runSpeed = 12f;
+    public float walkSpeed = 12f;
 
     public float jumpPower = 7f;
 
@@ -69,17 +70,13 @@ public class playerMovement : MonoBehaviour
         Vector3 right = transform.TransformDirection(Vector3.right);
 
 
+        float curSpeedX = canMove ? (walkSpeed) * Input.GetAxis("Vertical") : 0;
 
-        bool isRunning = true; //Temporary solution, there is probably a better way to make the run speed constant (since a sprint key is stupid)
-
-        float curSpeedX = canMove ? (isRunning ? runSpeed : walkSpeed) * Input.GetAxis("Vertical") : 0;
-
-        float curSpeedY = canMove ? (isRunning ? runSpeed : walkSpeed) * Input.GetAxis("Horizontal") : 0;
+        float curSpeedY = canMove ? (walkSpeed) * Input.GetAxis("Horizontal") : 0;
 
         float movementDirectionY = moveDirection.y;
 
         moveDirection = (forward * curSpeedX) + (right * curSpeedY);
-
 
 
         if (Input.GetButton("Jump") && canMove && characterController.isGrounded)
@@ -118,8 +115,6 @@ public class playerMovement : MonoBehaviour
 
             walkSpeed = crouchSpeed;
 
-            runSpeed = crouchSpeed;
-
 
 
         }
@@ -130,9 +125,7 @@ public class playerMovement : MonoBehaviour
 
             characterController.height = defaultHeight;
 
-            walkSpeed = 6f;
-
-            runSpeed = 12f;
+            walkSpeed = 12f;
 
         }
 
