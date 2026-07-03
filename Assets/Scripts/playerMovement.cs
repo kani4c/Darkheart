@@ -38,7 +38,9 @@ public class playerMovement : MonoBehaviour
 
     public float startTime;
 
-    public float endTime = 1;
+    public float endTime = 1f;
+
+    public float lerpInterval = 0;
 
     public float timeSinceStarted;
 
@@ -82,10 +84,10 @@ public class playerMovement : MonoBehaviour
         {
             timeSinceStarted = Time.time - startTime;
 
-            percentageComplete = Mathf.Lerp(timeSinceStarted, endTime, 0);
+            percentageComplete = Mathf.Lerp(timeSinceStarted, endTime, lerpInterval);
 
             walkSpeed = slideBoostSpeed + ((slideBoostSpeed - staticWalkSpeed) * -percentageComplete);
-            if (timeSinceStarted >= 1)
+            if (timeSinceStarted >= endTime)
             {
                 isBoosted = false;
             }
@@ -137,7 +139,7 @@ public class playerMovement : MonoBehaviour
 
             characterController.height = defaultHeight;
 
-            walkSpeed = 12f;
+            walkSpeed = staticWalkSpeed;
 
         }
         

@@ -888,10 +888,9 @@ MonoBehaviour:
   lookXLimit: 45
   defaultHeight: 2
   crouchHeight: 1
-  momentumStartedLerping: 20
-  momentumEndedLerping: 12
   startTime: 0
-  endTime: 0
+  endTime: 1
+  lerpInterval: 0
   timeSinceStarted: 0
   percentageComplete: 0
   isBoosted: 0
