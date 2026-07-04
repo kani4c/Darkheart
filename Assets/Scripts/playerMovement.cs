@@ -48,12 +48,20 @@ public class playerMovement : MonoBehaviour
 
     public bool isBoosted = false;
 
+    public bool isMovingNegativeOnYAxis = false;
+
+    public float yAxisCheck;
+
+    public float yAxisFloorForGravityBoostToSliding;
+
 
     private Vector3 moveDirection = Vector3.zero;
 
     private float rotationX = 0;
 
     private CharacterController characterController;
+
+    private Transform playerTransform;
 
     private bool canMove = true;
 
@@ -63,6 +71,8 @@ public class playerMovement : MonoBehaviour
 
         characterController = GetComponent<CharacterController>();
 
+        playerTransform = GetComponent<Transform>();
+
         Cursor.lockState = CursorLockMode.Locked;
 
     }
@@ -70,6 +80,24 @@ public class playerMovement : MonoBehaviour
     void Update()
 
     {
+        if (yAxisCheck > characterController.transform.position.y)
+        {
+            if(yAxisCheck > yAxisFloorForGravityBoostToSliding)
+            {
+                if (Input.GetKey(KeyCode.LeftControl) && canMove && characterController.isGrounded)
+                {
+                    walkSpeed = slideBoostSpeed;
+                    isMovingNegativeOnYAxis = true;
+                }
+            }
+        }
+        else
+        {
+            isMovingNegativeOnYAxis = false;
+        }
+
+        yAxisCheck = playerTransform.transform.position.y;
+
 
         if (Input.GetKeyDown(KeyCode.LeftControl))
         {
@@ -80,7 +108,7 @@ public class playerMovement : MonoBehaviour
             }
         }
 
-        if (isBoosted == true)
+        if (isBoosted == true && isMovingNegativeOnYAxis == false)
         {
             timeSinceStarted = Time.time - startTime;
 
