@@ -1007,8 +1007,18 @@ MonoBehaviour:
   isBoosted: 0
   isMovingNegativeOnYAxis: 0
   yAxisCheck: 0
-  axisCheck1Time: 0
   yAxisFloorForGravityBoostToSliding: 1
+  timeDodgingFor: 0.5
+  dodgeStartTime: 0
+  timeSpentDodging: 0
+  isDodging: 0
+  dodgeSpeed: 50
+  isInvincible: 0
+  maxDodgeCharges: 9999999
+  dodgeCharges: 3
+  timeSinceLastDodge: 0
+  dodgeCooldown: 3
+  dodgesCharging: 0
 --- !u!143 &1842278138
 CharacterController:
   m_ObjectHideFlags: 0

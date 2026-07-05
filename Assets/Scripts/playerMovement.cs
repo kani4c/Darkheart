@@ -7,6 +7,7 @@ using Unity.VisualScripting;
 using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.UIElements;
 
 
 
@@ -54,6 +55,28 @@ public class playerMovement : MonoBehaviour
 
     public float yAxisFloorForGravityBoostToSliding;
 
+    public float timeDodgingFor = 0.5f;
+
+    public float dodgeStartTime;
+
+    public float timeSpentDodging = 0;
+
+    public bool isDodging = false;
+
+    public float dodgeSpeed = 50;
+
+    public bool isInvincible; //For later when enemies are added, as dodges have i-Frames
+
+    public int maxDodgeCharges = 3;
+
+    public int dodgeCharges;
+
+    public float timeSinceLastDodge = 0;
+
+    public float dodgeCooldown = 3;
+
+    public bool dodgesCharging;
+
 
     private Vector3 moveDirection = Vector3.zero;
 
@@ -68,14 +91,14 @@ public class playerMovement : MonoBehaviour
     void Start()
 
     {
+        dodgeCharges = maxDodgeCharges;
 
         characterController = GetComponent<CharacterController>();
 
         playerTransform = GetComponent<Transform>();
 
-        Cursor.lockState = CursorLockMode.Locked;
-
-    }
+        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+}
 
     void Update()
 
@@ -108,7 +131,7 @@ public class playerMovement : MonoBehaviour
             }
         }
 
-        if (isBoosted == true && isMovingNegativeOnYAxis == false)
+        if (isBoosted == true && isMovingNegativeOnYAxis == false && isDodging == false)
         {
             timeSinceStarted = Time.time - startTime;
 
@@ -173,6 +196,39 @@ public class playerMovement : MonoBehaviour
         
         characterController.Move(moveDirection * Time.deltaTime);
 
+        
+        if (dodgeCharges < maxDodgeCharges && dodgesCharging == false) //finish this up
+        {
+            dodgesCharging = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.LeftShift) && dodgeCharges > 0 && isDodging == false)
+        {
+            walkSpeed = dodgeSpeed;
+            dodgeCharges -= 1;
+            dodgeStartTime = Time.time;
+            isDodging = true;
+            isInvincible = true;
+        }
+        else
+        {
+            if (timeSpentDodging < timeDodgingFor && isDodging)
+            {
+                walkSpeed = dodgeSpeed;
+                timeSpentDodging = Time.time - dodgeStartTime;
+
+            }
+            else
+            {
+                if (timeSpentDodging >= timeDodgingFor && isDodging)
+                {
+                    walkSpeed = staticWalkSpeed;
+                    timeSpentDodging = 0;
+                    isDodging = false;
+                    isInvincible = false;
+                }
+            }
+        }
 
 
         if (canMove)
