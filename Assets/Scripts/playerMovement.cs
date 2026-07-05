@@ -73,6 +73,8 @@ public class playerMovement : MonoBehaviour
 
     public float timeSinceLastDodge = 0;
 
+    public float dodgeCooldownStartTime = 0;
+
     public float dodgeCooldown = 3;
 
     public bool dodgesCharging;
@@ -200,6 +202,31 @@ public class playerMovement : MonoBehaviour
         if (dodgeCharges < maxDodgeCharges && dodgesCharging == false) //finish this up
         {
             dodgesCharging = true;
+        }
+        else 
+        {
+            if (dodgeCooldownStartTime == 0 && dodgesCharging == true)
+            {
+                dodgeCooldownStartTime = Time.time;
+            }
+            else
+            {
+                if(dodgesCharging == true)
+                {
+                    timeSinceLastDodge = Time.time - dodgeCooldownStartTime;
+                    if (timeSinceLastDodge > dodgeCooldown)
+                    {
+                        dodgeCharges += 1;
+                        timeSinceLastDodge = 0;
+                        dodgeCooldownStartTime = 0;
+                        if(dodgeCharges == maxDodgeCharges)
+                        {
+                            dodgesCharging = false;
+                        }
+                    }
+                }
+               
+            }
         }
 
         if (Input.GetKeyDown(KeyCode.LeftShift) && dodgeCharges > 0 && isDodging == false)
