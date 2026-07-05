@@ -79,6 +79,10 @@ public class playerMovement : MonoBehaviour
 
     public bool dodgesCharging;
 
+    private bool maintainSpeed = false;
+
+    private bool groundedAtStartOfFrame;
+
 
     private Vector3 moveDirection = Vector3.zero;
 
@@ -105,6 +109,8 @@ public class playerMovement : MonoBehaviour
     void Update()
 
     {
+        groundedAtStartOfFrame = characterController.isGrounded;
+
         if (yAxisCheck > characterController.transform.position.y)
         {
             if(yAxisCheck > yAxisFloorForGravityBoostToSliding)
@@ -244,10 +250,23 @@ public class playerMovement : MonoBehaviour
                 walkSpeed = dodgeSpeed;
                 timeSpentDodging = Time.time - dodgeStartTime;
 
+                if (Input.GetKey(KeyCode.Space) && isDodging && groundedAtStartOfFrame)
+                {
+                    maintainSpeed = true;
+                }
             }
             else
             {
-                if (timeSpentDodging >= timeDodgingFor && isDodging)
+                if (characterController.isGrounded)
+                {
+                    maintainSpeed = false;
+                }
+                if (maintainSpeed == true)
+                {
+                    isInvincible = false;
+                    walkSpeed = dodgeSpeed;
+                }
+                if (timeSpentDodging >= timeDodgingFor && isDodging && maintainSpeed == false)
                 {
                     walkSpeed = staticWalkSpeed;
                     timeSpentDodging = 0;
