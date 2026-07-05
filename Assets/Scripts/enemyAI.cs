@@ -8,6 +8,8 @@ public class enemyAI : MonoBehaviour
 
     public Transform player;
 
+    public weapon weapon;
+
     public LayerMask whatIsGround, whatIsPlayer;
 
 
@@ -27,7 +29,7 @@ public class enemyAI : MonoBehaviour
     public float staticTravelTimeInSeconds = 5;
     public bool isTravelling = false;
 
-    public float health; //These variables will come into play soon
+    public float health = 100; //These variables will come into play soon
     public float damage;
     public float confidenceReward = 25;
     public bool parryable = true;
@@ -51,6 +53,15 @@ public class enemyAI : MonoBehaviour
         if (!playerInSightRange && !playerInAttackRange) Patroling();
         if (playerInSightRange && !playerInAttackRange) ChasePlayer();
         if (playerInAttackRange && playerInAttackRange) AttackPlayer();
+    }
+
+    public void TakeDamage( float damage)
+    {
+        health = health - damage;
+        if (health <= 0)
+        {
+            print("dead");
+        }
     }
 
     private void Patroling()
