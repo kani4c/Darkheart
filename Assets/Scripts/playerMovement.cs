@@ -232,6 +232,7 @@ public class playerMovement : MonoBehaviour
             dodgeStartTime = Time.time;
             isDodging = true;
             isInvincible = true;
+            maintainSpeed = true;
         }
         else
         {
