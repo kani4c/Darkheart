@@ -16,74 +16,59 @@ using UnityEngine.UIElements;
 public class playerMovement : MonoBehaviour
 
 {
-
+    //General movement variables
     public Camera playerCamera;
 
-    public float walkSpeed = 12f;
+    private float walkSpeed = 12f;
 
     public float staticWalkSpeed = 12f;
-
     public float slideBoostSpeed = 25f;
-
     public float jumpPower = 7f;
-
     public float gravity = 10f;
-
     public float lookSpeed = 2f;
-
     public float lookXLimit = 45f;
-
     public float defaultHeight = 2f;
-
     public float crouchHeight = 1f;
 
-    public float startTime;
-
-    public float endTime = 1f;
-
-    public float lerpInterval = 0;
-
-    public float timeSinceStarted;
-
-    public float percentageComplete;
-
-    public bool isBoosted = false;
-
-    public bool isMovingNegativeOnYAxis = false;
-
-    public float yAxisCheck;
+    //Sliding
+    private float startTime;
+    private float endTime = 1f;
+    private float lerpInterval = 0; //Not sure if this needs to be public
+    private float timeSinceStarted;
+    private float percentageComplete;
+    private bool isBoosted = false;
+    private bool isMovingNegativeOnYAxis = false;
+    private float yAxisCheck;
 
     public float yAxisFloorForGravityBoostToSliding;
-
     public float timeDodgingFor = 0.5f;
 
-    public float dodgeStartTime;
-
-    public float timeSpentDodging = 0;
-
-    public bool isDodging = false;
+    //Dodging
+    private float dodgeStartTime;
+    private float timeSpentDodging = 0;
+    private bool isDodging = false;
 
     public float dodgeSpeed = 50;
 
-    public bool isInvincible; //For later when enemies are added, as dodges have i-Frames
+    private bool isInvincible; //For later when enemies are added, as dodges have i-Frames
 
-    public int maxDodgeCharges = 3;
-
+    public int maxDodgeCharges = 3; //Keeping as public variable for later when I rework chargesUi.cs
     public int dodgeCharges;
 
-    public float timeSinceLastDodge = 0;
-
-    public float dodgeCooldownStartTime = 0;
+    private float timeSinceLastDodge = 0;
+    private float dodgeCooldownStartTime = 0;
 
     public float dodgeCooldown = 3;
 
-    public bool dodgesCharging;
-
+    private bool dodgesCharging;
     private bool maintainSpeed = false;
-
     private bool groundedAtStartOfFrame;
 
+    //Double jump
+    private int amountOfJumps = 0;
+    public int staticAmountOfJumps = 2;
 
+    //Other important variables
     private Vector3 moveDirection = Vector3.zero;
 
     private float rotationX = 0;
@@ -96,7 +81,8 @@ public class playerMovement : MonoBehaviour
 
     void Start()
 
-    {
+    { 
+        
         dodgeCharges = maxDodgeCharges;
 
         characterController = GetComponent<CharacterController>();
@@ -109,7 +95,13 @@ public class playerMovement : MonoBehaviour
     void Update()
 
     {
+
         groundedAtStartOfFrame = characterController.isGrounded;
+
+        if (characterController.isGrounded)
+        {
+            amountOfJumps = 0;
+        }
 
         if (yAxisCheck > characterController.transform.position.y)
         {
@@ -166,17 +158,15 @@ public class playerMovement : MonoBehaviour
         moveDirection = (forward * curSpeedX) + (right * curSpeedY);
 
 
-        if (Input.GetButton("Jump") && canMove && characterController.isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && canMove && amountOfJumps < staticAmountOfJumps)
         {
 
             moveDirection.y = jumpPower;
-
+            amountOfJumps++;
         }
         else
         {
-
-            moveDirection.y = movementDirectionY;
-
+                moveDirection.y = movementDirectionY;
         }
 
 

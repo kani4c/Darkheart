@@ -7,9 +7,9 @@ public class weapon : MonoBehaviour
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
     public int magazineSize, bulletsPerTap;
     public bool allowButtonHold;
-    int bulletsLeft, bulletsShot;
+    private int bulletsLeft, bulletsShot;
 
-    bool shooting, readyToShoot, reloading;
+    private bool shooting, readyToShoot, reloading;
 
     public Camera fpsCam;
     public Transform attackPoint;

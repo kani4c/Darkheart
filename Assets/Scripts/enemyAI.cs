@@ -5,37 +5,36 @@ using UnityEngine.AI;
 public class enemyAI : MonoBehaviour
 {
     public NavMeshAgent agent;
-
     public Transform player;
-
     public weapon weapon;
-
     public LayerMask whatIsGround, whatIsPlayer;
 
-
-    public Vector3 walkPoint;
-    bool walkPointSet;
+    private Vector3 walkPoint;
+    private bool walkPointSet;
     public float walkPointRange;
 
-
     public float timeBetweenAttacks;
-    bool alreadyAttacked;
+
+    private bool alreadyAttacked;
 
 
     public float sightRange, attackRange;
     public bool playerInSightRange, playerInAttackRange;
-    public float travelStartTime = 0;
-    public float secondsTillNewPosition = 0;
+    private float travelStartTime = 0;
+    private float secondsTillNewPosition = 0;
     public float staticTravelTimeInSeconds = 5;
-    public bool isTravelling = false;
+    private bool isTravelling = false;
 
-    public float health = 100; //These variables will come into play soon
-    public float damage;
+    private float health = 100;
+    public float staticHealth = 100;//These variables will come into play soon
+    private float damage;
+    public float staticDamage;
     public float confidenceReward = 25;
     public bool parryable = true;
     public bool invulnerable = false;
     public bool isResistantToEffects = false;
-    public float armor;
+    private float armor;
+    public float staticArmor;
 
 
 
@@ -55,7 +54,7 @@ public class enemyAI : MonoBehaviour
         if (playerInAttackRange && playerInAttackRange) AttackPlayer();
     }
 
-    public void TakeDamage( float damage)
+    private void TakeDamage( float damage)
     {
         health = health - damage;
         if (health <= 0)

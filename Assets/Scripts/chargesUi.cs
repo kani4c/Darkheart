@@ -8,23 +8,17 @@ public class chargesUi : MonoBehaviour
 {
     public playerMovement playerMovement;
 
-    public int dodgeCharges;
+    private int dodgeCharges;
 
     public Object dodgeChargeBar0;
-
     public Object dodgeChargeBar1;
-
     public Object dodgeChargeBar2;
-
     public RectTransform dodgeChargeBar0Transform;
-
     public RectTransform dodgeChargeBar1Transform;
-
     public RectTransform dodgeChargeBar2Transform;
 
-    public Vector2 sizeOfBarsWhileInvisible = new Vector2(0, 0);
-
-    public Vector2 sizeOfBars = new Vector2(100, 100);
+    private Vector2 sizeOfBarsWhileInvisible = new Vector2(0, 0);
+    private Vector2 sizeOfBars = new Vector2(100, 100);
 
 
     private void Start()
@@ -35,7 +29,7 @@ public class chargesUi : MonoBehaviour
     }
 
 
-    void Update()
+    public void Update()
     {
         dodgeCharges = playerMovement.dodgeCharges;
         switch (dodgeCharges)
