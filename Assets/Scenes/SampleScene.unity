@@ -1023,6 +1023,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796a6c0b96edcf0438b6c8016e8b4490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::weapon
+  damage: 0
+  timeBetweenShooting: 0
+  spread: 0
+  range: 0
+  reloadTime: 0
+  timeBetweenShots: 0
+  magazineSize: 0
+  bulletsPerTap: 0
+  allowButtonHold: 0
+  fpsCam: {fileID: 0}
+  attackPoint: {fileID: 0}
+  whatIsEnemy:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &1156330313
 GameObject:
   m_ObjectHideFlags: 0
@@ -1703,7 +1717,7 @@ MonoBehaviour:
   isMovingNegativeOnYAxis: 0
   yAxisCheck: 0
   yAxisFloorForGravityBoostToSliding: 1
-  timeDodgingFor: 0.5
+  timeDodgingFor: 0.3
   dodgeStartTime: 0
   timeSpentDodging: 0
   isDodging: 0
@@ -1713,7 +1727,7 @@ MonoBehaviour:
   dodgeCharges: 3
   timeSinceLastDodge: 0
   dodgeCooldownStartTime: 0
-  dodgeCooldown: 3
+  dodgeCooldown: 1.8
   dodgesCharging: 0
 --- !u!143 &1842278138
 CharacterController:
