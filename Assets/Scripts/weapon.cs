@@ -15,7 +15,18 @@ public class weapon : MonoBehaviour
     public Transform attackPoint;
     public RaycastHit rayHit;
     public LayerMask whatIsEnemy;
-    
+
+    private void Awake()
+    {
+        bulletsLeft = magazineSize;
+        readyToShoot = true;
+    }
+
+    private void Update()
+    {
+        myInput();
+    }
+
     private void myInput()
     {
         if (allowButtonHold) shooting = Input.GetKey(KeyCode.Mouse0);
@@ -26,30 +37,53 @@ public class weapon : MonoBehaviour
 
         if (readyToShoot && shooting && !reloading && bulletsLeft > 0)
         {
+            bulletsShot = bulletsPerTap;
             Shoot();
         }
     }
 
-    private void Reload()
-    {
-
-    }
 
     private void Shoot()
     {
+        print("shooting");
         readyToShoot = false;
+        //Spread
+        float x = Random.Range(-spread, spread);
+        float y = Random.Range(-spread, spread);
+
+        //Calculate direction with spread
+        Vector3 direction = fpsCam.transform.forward + new Vector3(x, y, 0);
 
         if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range, whatIsEnemy))
         {
-            Debug.Log(rayHit.collider.name);
+            print(rayHit.collider.name);
 
             if (rayHit.collider.CompareTag("Enemy"))
             {
+                print("damage taken");
                 //rayHit.collider.GetComponent<enemyAI>().TakeDamage
             }
         }
 
         bulletsLeft--;
+        bulletsShot--;
+
         Invoke("ResetShot", timeBetweenShooting);
+
+        if (bulletsShot > 0 && bulletsLeft > 0)
+        {
+            Invoke("Shoot", timeBetweenShots);
+        }
+    }
+    
+    private void ResetShot()
+    {
+        readyToShoot = true;
+    }
+
+    private void Reload()
+    {
+        bulletsLeft = magazineSize;
+        reloading = false;
     }
 }
