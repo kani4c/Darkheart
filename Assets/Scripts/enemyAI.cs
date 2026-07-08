@@ -7,6 +7,7 @@ public class enemyAI : MonoBehaviour
     public NavMeshAgent agent;
     public Transform player;
     public weapon weapon;
+    public Object self;
     public LayerMask whatIsGround, whatIsPlayer;
 
     private Vector3 walkPoint;
@@ -54,12 +55,13 @@ public class enemyAI : MonoBehaviour
         if (playerInAttackRange && playerInAttackRange) AttackPlayer();
     }
 
-    private void TakeDamage( float damage)
+    public void TakeDamage( float damage)
     {
         health = health - damage;
         if (health <= 0)
-        {
-            print("dead");
+        { 
+            Destroy(self);
+            //A better function here for when enemies die would be neccessary, but will need to be added later when more features are in the game.
         }
     }
 

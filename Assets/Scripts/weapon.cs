@@ -7,7 +7,8 @@ public class weapon : MonoBehaviour
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
     public int magazineSize, bulletsPerTap;
     public bool allowButtonHold;
-    private int bulletsLeft, bulletsShot;
+    public int bulletsLeft;
+    private int bulletsShot;
 
     private bool shooting, readyToShoot, reloading;
 
@@ -45,7 +46,6 @@ public class weapon : MonoBehaviour
 
     private void Shoot()
     {
-        print("shooting");
         readyToShoot = false;
         //Spread
         float x = Random.Range(-spread, spread);
@@ -61,7 +61,7 @@ public class weapon : MonoBehaviour
             if (rayHit.collider.CompareTag("Enemy"))
             {
                 print("damage taken");
-                //rayHit.collider.GetComponent<enemyAI>().TakeDamage
+                rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
             }
         }
 
