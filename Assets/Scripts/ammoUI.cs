@@ -6,6 +6,7 @@ public class ammoUI : MonoBehaviour
 {
     public weapon weaponScript;
     public TextMeshProUGUI TextMeshPro;
+    public string statementWhileReloading;
     private int bulletsLeft;
     private bool isReloading;
 
@@ -17,6 +18,14 @@ public class ammoUI : MonoBehaviour
     private void UpdateUi()
     {
         bulletsLeft = weaponScript.bulletsLeft;
-        TextMeshPro.text = bulletsLeft.ToString();
+        isReloading = weaponScript.reloading;
+        if (isReloading)
+        {
+            TextMeshPro.text = statementWhileReloading;
+        }
+        else
+        {
+            TextMeshPro.text = bulletsLeft.ToString();
+        }
     }
 }

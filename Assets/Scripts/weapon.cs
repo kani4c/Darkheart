@@ -10,7 +10,10 @@ public class weapon : MonoBehaviour
     public int bulletsLeft;
     private int bulletsShot;
 
-    private bool shooting, readyToShoot, reloading;
+    private bool shooting, readyToShoot;
+    public bool reloading;
+    private float timeReloading;
+    private float reloadStartTime;
 
     public Camera fpsCam;
     public Transform attackPoint;
@@ -33,13 +36,26 @@ public class weapon : MonoBehaviour
         if (allowButtonHold) shooting = Input.GetKey(KeyCode.Mouse0);
         else shooting = Input.GetKeyDown(KeyCode.Mouse0);
 
-        if (Input.GetKeyDown(KeyCode.R) && bulletsLeft < magazineSize && !reloading) Reload();
-
+        if (Input.GetKeyDown(KeyCode.R) && bulletsLeft < magazineSize && !reloading)
+        {
+            reloading = true;
+            timeReloading = 0;
+            reloadStartTime = Time.time;
+        }
 
         if (readyToShoot && shooting && !reloading && bulletsLeft > 0)
         {
             bulletsShot = bulletsPerTap;
             Shoot();
+        }
+
+        if (reloading)
+        {
+            timeReloading = Time.time - reloadStartTime;
+            if(timeReloading >= reloadTime)
+            {
+                Reload();
+            }
         }
     }
 
