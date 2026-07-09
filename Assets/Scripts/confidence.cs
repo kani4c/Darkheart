@@ -21,11 +21,13 @@ public class confidence : MonoBehaviour
     private float timeDecayStarted;
     private float timeSinceLastDecay;
 
-    private float timeBetweenShooting;
+    public float timeBetweenShootingConfidence;
+    public bool fireRateLoaded = false;
 
     private void Awake()
     {
-        timeBetweenShooting = weaponScript.timeBetweenShooting;
+        timeBetweenShootingConfidence = weaponScript.timeBetweenShooting;
+        fireRateLoaded = true;
     }
 
     public void addConfidence(int confidenceReward)
@@ -52,16 +54,16 @@ public class confidence : MonoBehaviour
         switch (totalConfidence)
         {
             case confidenceRequirementFor1:
-                timeBetweenShooting = timeBetweenShooting - (timeBetweenShooting)*fireRateIncreaseForConfidenceLevel1;
+                timeBetweenShootingConfidence = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) *fireRateIncreaseForConfidenceLevel1;
                 break;
             case confidenceRequirementFor2:
-                timeBetweenShooting = timeBetweenShooting - (timeBetweenShooting) * fireRateIncreaseForConfidenceLevel2;
+                timeBetweenShootingConfidence = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel2;
                 break;
             case confidenceRequirementFor3:
-                timeBetweenShooting = timeBetweenShooting - (timeBetweenShooting) * fireRateIncreaseForConfidenceLevel3;
+                timeBetweenShootingConfidence = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel3;
                 break;
             case confidenceRequirementForMAX:
-                timeBetweenShooting = timeBetweenShooting - (timeBetweenShooting) * fireRateIncreaseForConfidenceLevelMAX;
+                timeBetweenShootingConfidence = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevelMAX;
                 break;
             default:
                 break;

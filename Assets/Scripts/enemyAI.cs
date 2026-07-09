@@ -6,6 +6,8 @@ public class enemyAI : MonoBehaviour
 {
     public NavMeshAgent agent;
     public Transform player;
+    public Transform ownTransform;
+    public Transform hellTransform;
     public weapon weapon;
     public Object self;
     public LayerMask whatIsGround, whatIsPlayer;
@@ -13,6 +15,7 @@ public class enemyAI : MonoBehaviour
     private Vector3 walkPoint;
     private bool walkPointSet;
     public float walkPointRange;
+    private float onDeathTeleportPositionx;
 
     public float timeBetweenAttacks;
 
@@ -37,12 +40,15 @@ public class enemyAI : MonoBehaviour
     private float armor;
     public float staticArmor;
 
+    private bool dead = false;
+
 
 
     private void Awake()
     {
         player = GameObject.Find("Player").transform;
         agent = GetComponent<NavMeshAgent>();
+        ownTransform = GetComponent<Transform>();
     }
 
     public void Update()
@@ -50,18 +56,18 @@ public class enemyAI : MonoBehaviour
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
 
-        if (!playerInSightRange && !playerInAttackRange) Patroling();
-        if (playerInSightRange && !playerInAttackRange) ChasePlayer();
-        if (playerInAttackRange && playerInAttackRange) AttackPlayer();
+        if (!playerInSightRange && !playerInAttackRange && !dead) Patroling();
+        if (playerInSightRange && !playerInAttackRange && !dead) ChasePlayer();
+        if (playerInAttackRange && playerInAttackRange && !dead) AttackPlayer();
     }
 
     public void TakeDamage( float damage)
     {
         health = health - damage;
         if (health <= 0)
-        { 
-            Destroy(self);
-            //A better function here for when enemies die would be neccessary, but will need to be added later when more features are in the game.
+        {
+            ownTransform.position = new Vector3(onDeathTeleportPositionx, 1, 0); //Hell (where the enemies go after they die (lol)) will always be at x,0,0. 1 in the y parameter so they land on it.
+            dead = true;
         }
     }
 

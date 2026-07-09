@@ -15,6 +15,7 @@ public class weapon : MonoBehaviour
     private float timeReloading;
     private float reloadStartTime;
 
+    public confidence confidenceScript;
     public Camera fpsCam;
     public Transform attackPoint;
     public RaycastHit rayHit;
@@ -33,6 +34,8 @@ public class weapon : MonoBehaviour
 
     private void myInput()
     {
+        timeBetweenShooting = confidenceScript.timeBetweenShootingConfidence;
+
         if (allowButtonHold) shooting = Input.GetKey(KeyCode.Mouse0);
         else shooting = Input.GetKeyDown(KeyCode.Mouse0);
 
