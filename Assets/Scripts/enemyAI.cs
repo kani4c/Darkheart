@@ -6,8 +6,8 @@ public class enemyAI : MonoBehaviour
 {
     public NavMeshAgent agent;
     public Transform player;
-    public Transform ownTransform;
-    public Transform hellTransform;
+    public MeshRenderer meshRenderer;
+    public CapsuleCollider meshCollider;
     public weapon weapon;
     public Object self;
     public LayerMask whatIsGround, whatIsPlayer;
@@ -15,7 +15,6 @@ public class enemyAI : MonoBehaviour
     private Vector3 walkPoint;
     private bool walkPointSet;
     public float walkPointRange;
-    private float onDeathTeleportPositionx;
 
     public float timeBetweenAttacks;
 
@@ -30,7 +29,7 @@ public class enemyAI : MonoBehaviour
     private bool isTravelling = false;
 
     private float health = 100;
-    public float staticHealth = 100;//These variables will come into play soon
+    public float staticHealth = 100;
     private float damage;
     public float staticDamage;
     public float confidenceReward = 25;
@@ -48,7 +47,6 @@ public class enemyAI : MonoBehaviour
     {
         player = GameObject.Find("Player").transform;
         agent = GetComponent<NavMeshAgent>();
-        ownTransform = GetComponent<Transform>();
     }
 
     public void Update()
@@ -56,9 +54,18 @@ public class enemyAI : MonoBehaviour
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
 
-        if (!playerInSightRange && !playerInAttackRange && !dead) Patroling();
-        if (playerInSightRange && !playerInAttackRange && !dead) ChasePlayer();
-        if (playerInAttackRange && playerInAttackRange && !dead) AttackPlayer();
+        if (!playerInSightRange && !playerInAttackRange && !dead)
+        {
+            Patroling();
+        }
+        if (playerInSightRange && !playerInAttackRange && !dead)
+        {
+            ChasePlayer();
+        }
+        if (playerInAttackRange && playerInAttackRange && !dead)
+        {
+            AttackPlayer();
+        }
     }
 
     public void TakeDamage( float damage)
@@ -66,7 +73,8 @@ public class enemyAI : MonoBehaviour
         health = health - damage;
         if (health <= 0)
         {
-            ownTransform.position = new Vector3(onDeathTeleportPositionx, 1, 0); //Hell (where the enemies go after they die (lol)) will always be at x,0,0. 1 in the y parameter so they land on it.
+            meshRenderer.enabled = false;
+            meshCollider.enabled = false;
             dead = true;
         }
     }
