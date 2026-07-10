@@ -195,7 +195,7 @@ public class playerMovement : MonoBehaviour
         characterController.Move(moveDirection * Time.deltaTime);
 
         
-        if (dodgeCharges < maxDodgeCharges && dodgesCharging == false) //finish this up
+        if (dodgeCharges < maxDodgeCharges && dodgesCharging == false)
         {
             dodgesCharging = true;
         }

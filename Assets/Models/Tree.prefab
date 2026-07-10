@@ -176,8 +176,16 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BumpSpecMap:
         m_Texture: {fileID: 2800000, guid: 4326320073ffb77479e6e54bde30d633, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlossMap:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -191,6 +199,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.3
+    - _Shininess: 0.078125
     - _SquashAmount: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
@@ -211,7 +220,7 @@ MonoBehaviour:
   m_Script: {fileID: 12106, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Tree Data
   m_EditorClassIdentifier: UnityEditor.dll::TreeEditor.TreeData
-  _uniqueID: 5
+  _uniqueID: 7
   materialHash: 31d6cfe0d16ae931b73c59d7e0c089c0-583008256
   root:
     _uniqueID: 1
@@ -704,6 +713,45 @@ MonoBehaviour:
     parentID: 2
     groupID: 3
     _uniqueID: 4
+  - spline:
+      nodes: []
+      tension: 0.5
+    seed: 3669615
+    animSeed: 0
+    visible: 1
+    triStart: 96
+    triEnd: 100
+    vertStart: 63
+    vertEnd: 71
+    capRange: 0
+    breakOffset: 1
+    size: 0
+    scale: 1
+    offset: 0
+    baseAngle: 0
+    angle: 0
+    pitch: -0
+    rotation: {x: 0.63823944, y: 0.14014238, z: -0.11966505, w: 0.74745625}
+    matrix:
+      e00: 0.93208075
+      e01: 0.3577776
+      e02: 0.056750685
+      e03: 0.3577776
+      e10: 0.36225048
+      e11: -0.92057174
+      e12: -0.14602111
+      e13: -0.92057174
+      e20: -0.0000000066906525
+      e21: 0.15666144
+      e22: -0.98765236
+      e23: 0.15666144
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    parentID: 2
+    groupID: 5
+    _uniqueID: 6
   mesh: {fileID: -3704225018556581872}
   optimizedSolidMaterial: {fileID: -5730804473625820687}
   optimizedCutoutMaterial: {fileID: -7444916386176909334}
