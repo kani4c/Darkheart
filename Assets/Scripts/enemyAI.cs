@@ -8,7 +8,7 @@ public class enemyAI : MonoBehaviour
     public Transform player;
     public MeshRenderer meshRenderer;
     public CapsuleCollider meshCollider;
-    public weapon weapon;
+    public confidence confidenceScript;
     public Object self;
     public LayerMask whatIsGround, whatIsPlayer;
 
@@ -32,7 +32,7 @@ public class enemyAI : MonoBehaviour
     public float staticHealth = 100;
     private float damage;
     public float staticDamage;
-    public float confidenceReward = 25;
+    public int confidenceReward = 25;
     public bool parryable = true;
     public bool invulnerable = false;
     public bool isResistantToEffects = false;
@@ -75,6 +75,7 @@ public class enemyAI : MonoBehaviour
         {
             meshRenderer.enabled = false;
             meshCollider.enabled = false;
+            confidenceScript.addConfidence(confidenceReward);
             dead = true;
         }
     }

@@ -22,12 +22,12 @@ public class confidence : MonoBehaviour
     private float timeSinceLastDecay;
 
     public float timeBetweenShootingConfidence;
-    public bool fireRateLoaded = false;
+
+
 
     private void Awake()
     {
         timeBetweenShootingConfidence = weaponScript.timeBetweenShooting;
-        fireRateLoaded = true;
     }
 
     public void addConfidence(int confidenceReward)
