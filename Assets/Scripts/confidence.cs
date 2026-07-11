@@ -4,10 +4,10 @@ public class confidence : MonoBehaviour
 {
     public enemyAI enemyAIScript;
     public weapon weaponScript;
+    public confidenceUI confidenceUI;
 
     public float totalConfidence = 0;
     public int totalConfidenceCap;
-    public int confidenceLevel;
     public bool adjustConvidenceLevel = false;
 
     private const float confidenceRequirementFor1 = 75f;
@@ -32,6 +32,8 @@ public class confidence : MonoBehaviour
     public float timeBetweenShootingConfidence;
     private float timeBetweenShootingStatic;
 
+    
+
 
 
 
@@ -54,12 +56,14 @@ public class confidence : MonoBehaviour
                 totalConfidence = totalConfidenceCap;
                 adjustConvidenceLevel = true;
                 isDecaying = true;
+                confidenceUI.updateConfidenceUI(totalConfidence);
             }
             else
             {
                 totalConfidence = totalConfidence + confidenceReward;
                 adjustConvidenceLevel = true;
                 isDecaying = true;
+                confidenceUI.updateConfidenceUI(totalConfidence);
             }
         }
         else
@@ -67,6 +71,7 @@ public class confidence : MonoBehaviour
             totalConfidence = totalConfidenceCap;
             adjustConvidenceLevel = true;
             isDecaying = true;
+            confidenceUI.updateConfidenceUI(totalConfidence);
         }
     }
 
@@ -87,6 +92,7 @@ public class confidence : MonoBehaviour
                     totalConfidence = totalConfidence - confidenceDecayedPerSecond;
                     timeDecayStarted = 0;
                     adjustConvidenceLevel = true;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
 
                 }
                 if (totalConfidence <= 0)
@@ -94,6 +100,7 @@ public class confidence : MonoBehaviour
                     totalConfidence = 0;
                     isDecaying = false;
                     adjustConvidenceLevel = true;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
                 }
             }
         }
@@ -106,25 +113,30 @@ public class confidence : MonoBehaviour
                     print("level1");
                     timeBetweenShootingConfidence = fireRateLevel1;
                     adjustConvidenceLevel = false;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
                 case >= confidenceRequirementFor2 when totalConfidence < confidenceRequirementFor3:
                     print("level2");
                     timeBetweenShootingConfidence = fireRateLevel2;
                     adjustConvidenceLevel = false;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
                 case >= confidenceRequirementFor3 when totalConfidence < confidenceRequirementForMAX:
                     print("level3");
                     timeBetweenShootingConfidence = fireRateLevel3;
                     adjustConvidenceLevel = false;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
                 case >= confidenceRequirementForMAX when totalConfidence < totalConfidenceCap:
                     print("levelmax");
                     timeBetweenShootingConfidence = fireRateLevelMAX;
                     adjustConvidenceLevel = false;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
                 case < confidenceRequirementFor1:
                     timeBetweenShootingConfidence = timeBetweenShootingStatic;
                     adjustConvidenceLevel = false;
+                    confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
             }
         }
