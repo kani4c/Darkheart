@@ -70,13 +70,6 @@ public class confidence : MonoBehaviour
         }
     }
 
-    private void decay()
-    {
-        if (totalConfidence > 0)
-        {
-            totalConfidence = totalConfidence - confidenceDecayedPerSecond;
-        }
-    }
 
     private void Update()
     {
@@ -93,11 +86,14 @@ public class confidence : MonoBehaviour
                 {
                     totalConfidence = totalConfidence - confidenceDecayedPerSecond;
                     timeDecayStarted = 0;
+                    adjustConvidenceLevel = true;
+
                 }
                 if (totalConfidence <= 0)
                 {
                     totalConfidence = 0;
                     isDecaying = false;
+                    adjustConvidenceLevel = true;
                 }
             }
         }
@@ -106,23 +102,27 @@ public class confidence : MonoBehaviour
         {
             switch (totalConfidence)
             {
-                case confidenceRequirementFor1:
+                case >= confidenceRequirementFor1 when totalConfidence < confidenceRequirementFor2:
+                    print("level1");
                     timeBetweenShootingConfidence = fireRateLevel1;
                     adjustConvidenceLevel = false;
                     break;
-                case confidenceRequirementFor2:
+                case >= confidenceRequirementFor2 when totalConfidence < confidenceRequirementFor3:
+                    print("level2");
                     timeBetweenShootingConfidence = fireRateLevel2;
                     adjustConvidenceLevel = false;
                     break;
-                case confidenceRequirementFor3:
+                case >= confidenceRequirementFor3 when totalConfidence < confidenceRequirementForMAX:
+                    print("level3");
                     timeBetweenShootingConfidence = fireRateLevel3;
                     adjustConvidenceLevel = false;
                     break;
-                case confidenceRequirementForMAX:
+                case >= confidenceRequirementForMAX when totalConfidence < totalConfidenceCap:
+                    print("levelmax");
                     timeBetweenShootingConfidence = fireRateLevelMAX;
                     adjustConvidenceLevel = false;
                     break;
-                default:
+                case < confidenceRequirementFor1:
                     timeBetweenShootingConfidence = timeBetweenShootingStatic;
                     adjustConvidenceLevel = false;
                     break;

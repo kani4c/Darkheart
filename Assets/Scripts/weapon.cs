@@ -75,11 +75,8 @@ public class weapon : MonoBehaviour
 
         if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range, whatIsEnemy))
         {
-            print(rayHit.collider.name);
-
             if (rayHit.collider.CompareTag("Enemy"))
             {
-                print("damage taken");
                 rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
             }
         }

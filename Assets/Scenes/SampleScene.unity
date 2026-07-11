@@ -3116,7 +3116,7 @@ MonoBehaviour:
   range: 100
   reloadTime: 2
   timeBetweenShots: 0
-  magazineSize: 20
+  magazineSize: 40
   bulletsPerTap: 0
   allowButtonHold: 1
   bulletsLeft: 0
@@ -4947,7 +4947,7 @@ MonoBehaviour:
   enemyAIScript: {fileID: 2098074298}
   weaponScript: {fileID: 1151106351}
   totalConfidence: 0
-  totalConfidenceCap: 300
+  totalConfidenceCap: 375
   confidenceLevel: 0
   adjustConvidenceLevel: 0
   fireRateIncreaseForConfidenceLevel1: 0.2
