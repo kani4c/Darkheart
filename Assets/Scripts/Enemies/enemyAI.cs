@@ -10,6 +10,7 @@ public class enemyAI : MonoBehaviour
     public CapsuleCollider meshCollider;
     public confidence confidenceScript;
     public Object self;
+    public GameObject projectile;
     public LayerMask whatIsGround, whatIsPlayer;
 
     private Vector3 walkPoint;
@@ -134,7 +135,9 @@ public class enemyAI : MonoBehaviour
 
         if (!alreadyAttacked)
         {
-            print("attacking");
+            Rigidbody rb = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
+            rb.AddForce(transform.forward * 32f, ForceMode.Impulse);
+            rb.AddForce(transform.up * 8f, ForceMode.Impulse);
 
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
