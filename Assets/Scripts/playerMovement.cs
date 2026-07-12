@@ -19,7 +19,7 @@ public class playerMovement : MonoBehaviour
     //General movement variables
     public Camera playerCamera;
 
-    private float walkSpeed = 12f;
+    public float walkSpeed = 12f;
 
     public float staticWalkSpeed = 12f;
     public float slideBoostSpeed = 25f;

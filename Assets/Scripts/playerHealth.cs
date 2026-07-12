@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,7 +7,9 @@ public class playerHealth : MonoBehaviour
     public enemyAI enemyScript;
     public projectileAge projectileScript;
     public confidence confidenceScript;
+    public playerMovement movementScript;
     public RawImage deathIcon;
+    public TextMeshProUGUI deathText;
 
     public float health;
     public float armor;
@@ -18,6 +21,7 @@ public class playerHealth : MonoBehaviour
     public void Awake()
     {
         deathIcon.enabled = false;
+        deathText.enabled = false;
     }
 
     public void takeDamage(float damage)
@@ -27,11 +31,16 @@ public class playerHealth : MonoBehaviour
         {
             isDead = true;
             deathIcon.enabled = true;
+            deathText.enabled = true;
         }
     }
 
     public void Update()
     {
-        
+        if (isDead)
+        {
+            movementScript.walkSpeed = 0;
+            movementScript.lookSpeed = 0;
+        }
     }
 }

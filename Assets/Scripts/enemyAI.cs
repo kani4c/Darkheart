@@ -28,6 +28,8 @@ public class enemyAI : MonoBehaviour
     private float secondsTillNewPosition = 0;
     public float staticTravelTimeInSeconds = 5;
     private bool isTravelling = false;
+    public float projectileForwardMomentum;
+    public float projectileUpwardMomentum;
 
     private float health = 100;
     public float staticHealth = 100;
@@ -136,8 +138,10 @@ public class enemyAI : MonoBehaviour
         if (!alreadyAttacked)
         {
             Rigidbody rb = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
-            rb.AddForce(transform.forward * 32f, ForceMode.Impulse);
-            rb.AddForce(transform.up * 8f, ForceMode.Impulse);
+            rb.AddForce(transform.forward * projectileForwardMomentum, ForceMode.Impulse);
+            rb.AddForce(transform.up * projectileUpwardMomentum, ForceMode.Impulse);
+            projectileAge projectileScript = rb.GetComponent<projectileAge>();
+            projectileScript.enemyDamage = staticDamage;
 
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
