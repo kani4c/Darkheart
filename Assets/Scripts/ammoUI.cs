@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-public class ammoUI : MonoBehaviour
+public class AmmoUI : MonoBehaviour
 {
     public weapon weaponScript;
     public TextMeshProUGUI TextMeshPro;

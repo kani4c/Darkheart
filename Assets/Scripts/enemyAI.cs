@@ -71,7 +71,7 @@ public class enemyAI : MonoBehaviour
         }
     }
 
-    public void TakeDamage( float damage)
+    public void TakeDamage(float damage)
     {
         health = health - damage;
         if (health <= 0)
