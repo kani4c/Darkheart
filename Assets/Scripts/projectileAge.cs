@@ -4,8 +4,6 @@ public class projectileAge : MonoBehaviour
 {
     public GameObject self;
     public SphereCollider sphereCollider;
-    public playerHealth healthScript;
-    public string nameOfPlayerObject;
     private float timeStartedExisting;
     public float timeAlive;
     public float timeToDestroyAt;
@@ -17,7 +15,7 @@ public class projectileAge : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.name == nameOfPlayerObject)
+        if (collision.gameObject.TryGetComponent<playerHealth>(out playerHealth healthScript))
         {
             healthScript.takeDamage(enemyDamage);
         }
