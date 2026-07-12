@@ -2562,6 +2562,7 @@ MonoBehaviour:
   deathIcon: {fileID: 1187365012}
   health: 100
   armor: 0
+  percentageReductionPerUnitOfArmor: 0.01
   healthRegenPerSecondConfidenceLevel1: 1
   healthRegenPerSecondConfidenceLevel2: 1.5
   healthRegenPerSecondConfidenceLevel3: 2
