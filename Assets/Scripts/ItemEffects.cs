@@ -40,62 +40,69 @@ public class ItemEffects : MonoBehaviour
             movementScript.dodgeSpeed = Multiply(movementScript.dodgeSpeed, script.movespeedMultiplier, valueMultiplier);
         }
 
-        if (script.damageMultiplier != 0)
+        if (script.damageMultiplier != 0 || valueMultiplier > 1)
         {
             weaponScript.damage = Multiply(weaponScript.damage, script.damageMultiplier, valueMultiplier);
         }
 
-        if (script.flatArmorAddition != 0)
+        if (script.flatArmorAddition != 0 || valueMultiplier > 1)
         {
-            healthScript.armor = Difference(healthScript.armor, script.flatArmorAddition);
+            healthScript.armor = Difference(healthScript.armor, script.flatArmorAddition, valueMultiplier);
         }
 
-        if (script.flatDamageAddition != 0)
+        if (script.flatDamageAddition != 0 || valueMultiplier > 1)
         {
-            //weaponScript.damage = Difference();
+            weaponScript.damage = Difference(weaponScript.damage, script.flatDamageAddition, valueMultiplier);
         }
 
-        if (script.flatMovespeedAddition != 0)
+        if (script.flatMovespeedAddition != 0 || valueMultiplier > 1)
         {
-
+            movementScript.staticWalkSpeed = Difference(movementScript.staticWalkSpeed, script.flatMovespeedAddition, valueMultiplier);
+            movementScript.slideBoostSpeed = Difference(movementScript.slideBoostSpeed, script.flatMovespeedAddition, valueMultiplier);
+            movementScript.dodgeSpeed = Difference(movementScript.dodgeSpeed, script.flatMovespeedAddition, valueMultiplier);
         }
 
-        if (script.armorMultiplier != 0)
+        if (script.armorMultiplier != 0 || valueMultiplier > 1)
         {
-
+            healthScript.armor = Multiply(healthScript.armor, script.armorMultiplier, valueMultiplier);
         }
 
-        if (script.flatArmorAddition != 0)
+        if (script.flatArmorAddition != 0 || valueMultiplier > 1)
         {
-
+            healthScript.armor = Difference(healthScript.armor, script.flatArmorAddition, valueMultiplier);
         }
 
-        if (script.extraDodges != 0)
+        if (script.extraDodges != 0 || valueMultiplier > 1)
         {
+            movementScript.maxDodgeCharges = Difference(movementScript.dodgeCharges, script.extraDodges, valueMultiplier);
+        }
 
+        if (script.extraJumps != 0 || valueMultiplier > 1)
+        {
+            movementScript.staticAmountOfJumps = Difference(movementScript.staticAmountOfJumps, script.extraJumps, valueMultiplier);
         }
 
         if (script.makeExplode)
         {
             if (script.chainExplosion)
             {
-
+                //Will finish later
             }
         }
 
-        if (script.lifeStealPercentage != 0)
+        if (script.lifeStealPercentage != 0 || valueMultiplier > 1)
         {
-
+            //Will finish later
         }
 
-        if (script.confidenceRegenDifference != 0)
+        if (script.confidenceRegenDifference != 0 || valueMultiplier > 1)
         {
-
+            //Will finish later
         }
 
-        if (script.undying)
+        if (script.undying || valueMultiplier > 1)
         {
-
+            //Will finish later
         }
     }
 
@@ -105,9 +112,9 @@ public class ItemEffects : MonoBehaviour
         return returnValue;
     }
 
-    private float Difference(float stat, float differentiator)
+    private float Difference(float stat, float differentiator, float valueMultiplier)
     {
-        float returnValue = stat - differentiator;
+        float returnValue = (stat + differentiator) * valueMultiplier;
         return returnValue;
     }
 }

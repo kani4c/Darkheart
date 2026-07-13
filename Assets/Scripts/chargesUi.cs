@@ -8,7 +8,7 @@ public class chargesUi : MonoBehaviour
 {
     public playerMovement playerMovement;
 
-    private int dodgeCharges;
+    private float dodgeCharges;
 
     public Object dodgeChargeBar0;
     public Object dodgeChargeBar1;

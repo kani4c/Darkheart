@@ -52,8 +52,8 @@ public class playerMovement : MonoBehaviour
 
     private bool isInvincible; //For later when enemies are added, as dodges have i-Frames
 
-    public int maxDodgeCharges = 3; //Keeping as public variable for later when I rework chargesUi.cs
-    public int dodgeCharges;
+    public float maxDodgeCharges = 3; //Keeping as public variable for later when I rework chargesUi.cs
+    public float dodgeCharges;
 
     private float timeSinceLastDodge = 0;
     private float dodgeCooldownStartTime = 0;
@@ -65,8 +65,8 @@ public class playerMovement : MonoBehaviour
     private bool groundedAtStartOfFrame;
 
     //Double jump
-    private int amountOfJumps = 0;
-    public int staticAmountOfJumps = 2;
+    private float amountOfJumps = 0;
+    public float staticAmountOfJumps = 2;
 
     //Other important variables
     private Vector3 moveDirection = Vector3.zero;
