@@ -2663,7 +2663,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerCamera: {fileID: 330585545}
   walkSpeed: 12
-  staticWalkSpeed: 12
+  staticWalkSpeed: 15
   slideBoostSpeed: 30
   jumpPower: 16
   gravity: 20
