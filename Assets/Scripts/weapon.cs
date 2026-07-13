@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class weapon : MonoBehaviour
 {
-    public int damage;
+    public float damage;
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
     public int magazineSize, bulletsPerTap;
     public bool allowButtonHold;

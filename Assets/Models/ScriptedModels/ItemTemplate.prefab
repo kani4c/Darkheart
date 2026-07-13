@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96181c313c1893e46b64b75d1832cc72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemTemplate
+  description: 
   damageMultiplier: 0
   flatDamageAddition: 0
   movespeedMultiplier: 0
@@ -141,4 +142,4 @@ MonoBehaviour:
   confidenceRegenDifference: 0
   undying: 0
   undyingCharges: 0
-  multiplierScale: 0
+  multiplierScale: 1

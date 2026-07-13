@@ -18,7 +18,6 @@ public class ItemInventory : MonoBehaviour
 
     private void ItemCreation(Transform item)
     {
-        //String[] [variable contents would go here as the name]
         ItemTemplate itemScript = item.GetComponent<ItemTemplate>();
     }
 } 

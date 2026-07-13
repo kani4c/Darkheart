@@ -6,13 +6,14 @@ public class ItemTemplate : MonoBehaviour
     public string description;
     [Header("Base stats")]
     public float damageMultiplier;
-    public int flatDamageAddition;
+    public float flatDamageAddition;
     public float movespeedMultiplier;
-    public int flatMovespeedAddition;
+    public float flatMovespeedAddition;
     public float armorMultiplier;
-    public int flatArmorAddition;
+    public float flatArmorAddition;
     [Header("Movement")]
-    public int extraDodges;
+    public float extraDodges;
+    public float extraJumps;
     [Header("Explosions")]
     public bool makeExplode = false;
     public bool chainExplosion = false;
