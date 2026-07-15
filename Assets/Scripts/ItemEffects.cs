@@ -8,24 +8,25 @@ public class ItemEffects : MonoBehaviour
     public weapon weaponScript;
     public Transform itemStorage;
 
-    private float walkSpeed;
-    private float slideSpeed;
-    private float dodgeSpeed;
-    private int dodgeCount;
-    private int jumpCount;
-
-    private float damage;
-
-    private float armor;
+    private int currentChildrenCheck;
+    private int newChildrenCheck;
 
     private float valueMultiplier;
 
     private void Awake()
     {
-        for (int i = 0; i < itemStorage.childCount; i++)
+        currentChildrenCheck = itemStorage.childCount;
+        iteratePerItem();
+    }
+
+    private void Update()
+    {
+        newChildrenCheck = itemStorage.childCount;
+        if(newChildrenCheck != currentChildrenCheck)
         {
-            ChangeValues(itemStorage.GetChild(i));
+            iteratePerItem();
         }
+        currentChildrenCheck = newChildrenCheck;
     }
 
     private void ChangeValues(Transform item)
@@ -116,5 +117,13 @@ public class ItemEffects : MonoBehaviour
     {
         float returnValue = (stat + differentiator) * valueMultiplier;
         return returnValue;
+    }
+
+    private void iteratePerItem()
+    {
+        for (int i = 0; i < itemStorage.childCount; i++)
+        {
+            ChangeValues(itemStorage.GetChild(i));
+        }
     }
 }
