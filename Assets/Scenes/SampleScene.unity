@@ -1448,6 +1448,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 955236537}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1039119674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1039119675}
+  m_Layer: 6
+  m_Name: NonActiveItemStorage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1039119675
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039119674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1842278136}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1096049663
 GameObject:
   m_ObjectHideFlags: 0
@@ -2640,6 +2671,7 @@ Transform:
   - {fileID: 955236538}
   - {fileID: 330585546}
   - {fileID: 260812858}
+  - {fileID: 1039119675}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1842278137
@@ -2763,6 +2795,11 @@ MonoBehaviour:
   healthScript: {fileID: 1842278140}
   weaponScript: {fileID: 1151106351}
   itemStorage: {fileID: 260812858}
+  nonActiveItemStorage: {fileID: 1039119675}
+  itemStorageGameObject: {fileID: 260812857}
+  nonActiveItemStorageGameObject: {fileID: 1039119674}
+  test: 0
+  test2: {fileID: 2301367473456153673}
 --- !u!1 &2098074293
 GameObject:
   m_ObjectHideFlags: 0
@@ -3080,7 +3117,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 923465576186727545, guid: fea68cdbcd2972446b4a22bb8633621d, type: 3}
       propertyPath: multiplierScale
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 923465576186727545, guid: fea68cdbcd2972446b4a22bb8633621d, type: 3}
       propertyPath: damageMultiplier
@@ -3108,11 +3145,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1126616104667590138, guid: fea68cdbcd2972446b4a22bb8633621d, type: 3}
       propertyPath: m_Height
-      value: 3.4050257
+      value: 6.0417366
       objectReference: {fileID: 0}
     - target: {fileID: 1126616104667590138, guid: fea68cdbcd2972446b4a22bb8633621d, type: 3}
       propertyPath: m_Radius
-      value: 0.9020868
+      value: 2.046034
       objectReference: {fileID: 0}
     - target: {fileID: 1126616104667590138, guid: fea68cdbcd2972446b4a22bb8633621d, type: 3}
       propertyPath: m_Center.x

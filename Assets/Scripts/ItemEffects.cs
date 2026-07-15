@@ -7,9 +7,15 @@ public class ItemEffects : MonoBehaviour
     public playerHealth healthScript;
     public weapon weaponScript;
     public Transform itemStorage;
+    public Transform nonActiveItemStorage;
+    public GameObject itemStorageGameObject;
+    public GameObject nonActiveItemStorageGameObject;
 
     private int currentChildrenCheck;
     private int newChildrenCheck;
+
+    public bool test = false; //Remove later
+    public Transform test2; //Remove later
 
     private float valueMultiplier;
 
@@ -21,6 +27,11 @@ public class ItemEffects : MonoBehaviour
 
     private void Update()
     {
+        if (test)
+        {
+            moveBetweenItemStorages(test2, false); //This will spit out a NullReferenceException no matter what I do
+        }
+
         newChildrenCheck = itemStorage.childCount;
         if(newChildrenCheck != currentChildrenCheck)
         {
@@ -124,6 +135,18 @@ public class ItemEffects : MonoBehaviour
         for (int i = 0; i < itemStorage.childCount; i++)
         {
             ChangeValues(itemStorage.GetChild(i));
+        }
+    }
+
+    private void moveBetweenItemStorages(Transform itemToMove, bool moveToActiveStorage)
+    {
+        if (moveToActiveStorage)
+        {
+            itemToMove.parent = itemStorageGameObject.transform;
+        }
+        else
+        {
+            itemToMove.parent = nonActiveItemStorageGameObject.transform;
         }
     }
 }
