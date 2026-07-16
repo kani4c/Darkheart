@@ -7,6 +7,7 @@ public class ItemPickup : MonoBehaviour
     public Transform itemStorage;
     public CapsuleCollider hitBox;
     public MeshRenderer render;
+    public ItemEffects itemEffectsScript;
     private int playerLayer = 6;
     private bool isPickedUp = false;
 
@@ -15,7 +16,7 @@ public class ItemPickup : MonoBehaviour
         if (collision.gameObject.layer == playerLayer || !isPickedUp)
         {
             render.enabled = false;
-            parentTransform.parent = itemStorage;
+            itemEffectsScript.moveBetweenItemStorages(parentTransform, true);
             isPickedUp = true;
         }
     }

@@ -155,8 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::projectileAge
   self: {fileID: 6233843084111082289}
   sphereCollider: {fileID: 8513701835909077362}
-  healthScript: {fileID: 0}
-  nameOfPlayerObject: Player
+  render: {fileID: 538629462167803427}
   timeAlive: 0
   timeToDestroyAt: 5
   enemyDamage: 0

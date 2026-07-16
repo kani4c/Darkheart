@@ -11,6 +11,8 @@ public class ItemEffects : MonoBehaviour
     public GameObject itemStorageGameObject;
     public GameObject nonActiveItemStorageGameObject;
 
+    public int maxItemsEquipped;
+
     private int currentChildrenCheck;
     private int newChildrenCheck;
 
@@ -29,7 +31,7 @@ public class ItemEffects : MonoBehaviour
     {
         if (test)
         {
-            moveBetweenItemStorages(test2, false); //This will spit out a NullReferenceException no matter what I do
+            moveBetweenItemStorages(test2, false);
         }
 
         newChildrenCheck = itemStorage.childCount;
@@ -138,9 +140,9 @@ public class ItemEffects : MonoBehaviour
         }
     }
 
-    private void moveBetweenItemStorages(Transform itemToMove, bool moveToActiveStorage)
+    public void moveBetweenItemStorages(Transform itemToMove, bool moveToActiveStorage)
     {
-        if (moveToActiveStorage)
+        if (moveToActiveStorage && itemStorage.childCount < maxItemsEquipped)
         {
             itemToMove.parent = itemStorageGameObject.transform;
         }
