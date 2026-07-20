@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class weapon : MonoBehaviour
 {
+    public AmmoUI ammoUiScript;
+
     public float damage;
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
     public int magazineSize, bulletsPerTap;
@@ -44,6 +46,7 @@ public class weapon : MonoBehaviour
             reloading = true;
             timeReloading = 0;
             reloadStartTime = Time.time;
+            ammoUiScript.UpdateUi();
         }
 
         if (readyToShoot && shooting && !reloading && bulletsLeft > 0)
@@ -90,6 +93,7 @@ public class weapon : MonoBehaviour
         {
             Invoke("Shoot", timeBetweenShots);
         }
+        ammoUiScript.UpdateUi();
     }
     
     private void ResetShot()
@@ -101,5 +105,6 @@ public class weapon : MonoBehaviour
     {
         bulletsLeft = magazineSize;
         reloading = false;
+        ammoUiScript.UpdateUi();
     }
 }

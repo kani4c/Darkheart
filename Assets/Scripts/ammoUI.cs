@@ -10,12 +10,7 @@ public class AmmoUI : MonoBehaviour
     private int bulletsLeft;
     private bool isReloading;
 
-    private void Update()
-    {
-        UpdateUi();
-    }
-
-    private void UpdateUi()
+    public void UpdateUi()
     {
         bulletsLeft = weaponScript.bulletsLeft;
         isReloading = weaponScript.reloading;

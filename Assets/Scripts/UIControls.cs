@@ -1,49 +1,61 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UIControls : MonoBehaviour
 {
-    //public GameObject InventoryText;
-    //public TextMeshProUGUI textRenderer;
-    //public Button moveAllButton;
-    //public Image buttonRenderer;
+    public Transform canvas;
+    public playerMovement movementScript;
     private bool menuIsOpen = false;
-
-    private void Awake()
-    {
-        //textRenderer.enabled = false;
-        //moveAllButton.enabled = false;
-    }
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Tab) && !menuIsOpen)
         {
             UnityEngine.Cursor.lockState = CursorLockMode.Confined;
-            //OpenInventory(true);
-            //menuIsOpen = true;
+            makeUiVisible(true);
+            menuIsOpen = true;
         }
         else
             if (Input.GetKeyDown(KeyCode.Tab) && menuIsOpen)
             {
                 UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-                //OpenInventory(false);
-                //menuIsOpen = false;
+                makeUiVisible(false);
+                menuIsOpen = false;
             }
     }
 
-    private void OpenInventory(bool menuWillOpen)
+    private void makeUiVisible(bool onOrOff)
     {
-        if (menuWillOpen)
+        if (onOrOff)
         {
-            //textRenderer.enabled = true;
-            //buttonRenderer.enabled = true;
+            movementScript.canMove = false;
         }
         else
         {
-            //textRenderer.enabled = false;
-            //buttonRenderer.enabled = false;
+            movementScript.canMove = true;
+        }
+
+        for (int i = 0; i < canvas.childCount; i++)
+        {
+            Transform objectToCheck;
+            objectToCheck = canvas.GetChild(i);
+            Debug.Log(objectToCheck);
+
+            if (objectToCheck.CompareTag("invisibleUIOnAwake"))
+            {
+                Debug.Log(objectToCheck);
+                for (int a = 0; a < objectToCheck.childCount; a++)
+                {
+                    Transform uiElementToCheck;
+                    uiElementToCheck = objectToCheck.GetChild(a);
+                    Debug.Log(uiElementToCheck);
+                    RawImage renderer;
+                    renderer = uiElementToCheck.GetComponent<RawImage>();
+                    Debug.Log(renderer);
+                    renderer.enabled = onOrOff;
+                    Debug.Log(renderer.enabled);
+                }
+            }
         }
     }
 }

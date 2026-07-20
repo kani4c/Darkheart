@@ -77,7 +77,7 @@ public class playerMovement : MonoBehaviour
 
     private Transform playerTransform;
 
-    private bool canMove = true;
+    public bool canMove = true;
 
     void Start()
 
