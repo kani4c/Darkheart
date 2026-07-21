@@ -39,21 +39,16 @@ public class UIControls : MonoBehaviour
         {
             Transform objectToCheck;
             objectToCheck = canvas.GetChild(i);
-            Debug.Log(objectToCheck);
 
             if (objectToCheck.CompareTag("invisibleUIOnAwake"))
             {
-                Debug.Log(objectToCheck);
                 for (int a = 0; a < objectToCheck.childCount; a++)
                 {
                     Transform uiElementToCheck;
                     uiElementToCheck = objectToCheck.GetChild(a);
-                    Debug.Log(uiElementToCheck);
                     RawImage renderer;
                     renderer = uiElementToCheck.GetComponent<RawImage>();
-                    Debug.Log(renderer);
                     renderer.enabled = onOrOff;
-                    Debug.Log(renderer.enabled);
                 }
             }
         }

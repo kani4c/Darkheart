@@ -9,6 +9,8 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     public float transparencyWhenBeginningDrag;
     public float transparencyWhenEndingDrag;
 
+    public string currentItemSlot;
+
     private RectTransform rectTransform;
     public CanvasGroup canvasGroup;
 

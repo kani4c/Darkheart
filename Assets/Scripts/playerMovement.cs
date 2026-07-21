@@ -50,7 +50,7 @@ public class playerMovement : MonoBehaviour
 
     public float dodgeSpeed = 50;
 
-    private bool isInvincible; //For later when enemies are added, as dodges have i-Frames
+    public bool isInvincible;
 
     public float maxDodgeCharges = 3; //Keeping as public variable for later when I rework chargesUi.cs
     public float dodgeCharges;

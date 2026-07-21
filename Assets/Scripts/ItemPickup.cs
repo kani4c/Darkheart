@@ -9,6 +9,7 @@ public class ItemPickup : MonoBehaviour
     public MeshRenderer render;
     public ItemEffects itemEffectsScript;
     public AddRemoveItems addRemoveItems;
+    public Rigidbody itemRigidbody;
     private int playerLayer = 6;
     private bool isPickedUp = false;
 
@@ -22,6 +23,7 @@ public class ItemPickup : MonoBehaviour
             itemEffectsScript.moveBetweenItemStorages(parentTransform, true);
             isPickedUp = true;
             addRemoveItems.addOrRemoveItem(true, UI.uiTemplate);
+            itemRigidbody.detectCollisions = false;
         }
     }
 

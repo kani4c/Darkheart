@@ -26,12 +26,15 @@ public class playerHealth : MonoBehaviour
 
     public void takeDamage(float damage)
     {
-        health = health - (damage - (damage * (armor * percentageReductionPerUnitOfArmor)));
-        if (health <= 0)
+        if (!movementScript.isInvincible)
         {
-            isDead = true;
-            deathIcon.enabled = true;
-            deathText.enabled = true;
+            health = health - (damage - (damage * (armor * percentageReductionPerUnitOfArmor)));
+            if (health <= 0)
+            {
+                isDead = true;
+                deathIcon.enabled = true;
+                deathText.enabled = true;
+            }
         }
     }
 
