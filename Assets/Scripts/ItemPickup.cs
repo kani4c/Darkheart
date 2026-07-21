@@ -8,16 +8,20 @@ public class ItemPickup : MonoBehaviour
     public CapsuleCollider hitBox;
     public MeshRenderer render;
     public ItemEffects itemEffectsScript;
+    public AddRemoveItems addRemoveItems;
     private int playerLayer = 6;
     private bool isPickedUp = false;
 
     private void OnCollisionEnter(Collision collision)
     {
+        Debug.Log(collision);
         if (collision.gameObject.layer == playerLayer || !isPickedUp)
         {
+            ItemTemplate UI = parentTransform.GetComponent<ItemTemplate>();
             render.enabled = false;
             itemEffectsScript.moveBetweenItemStorages(parentTransform, true);
             isPickedUp = true;
+            addRemoveItems.addOrRemoveItem(true, UI.uiTemplate);
         }
     }
 

@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 1683440546564627042}
   - component: {fileID: 7012211443347512850}
   - component: {fileID: 4271525561851274909}
+  - component: {fileID: 9071003423890045608}
+  - component: {fileID: 2174730282508327623}
   m_Layer: 0
   m_Name: ItemTemplate
   m_TagString: Untagged
@@ -127,6 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96181c313c1893e46b64b75d1832cc72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemTemplate
+  uiTemplate: {fileID: 0}
   description: 
   damageMultiplier: 0
   flatDamageAddition: 0
@@ -144,3 +147,48 @@ MonoBehaviour:
   undying: 0
   undyingCharges: 0
   multiplierScale: 1
+--- !u!114 &9071003423890045608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8757027617949985960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b9e0644d09bed4289a9b59d550fbe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+  parentTransform: {fileID: 0}
+  itemStorage: {fileID: 0}
+  hitBox: {fileID: 0}
+  render: {fileID: 0}
+  itemEffectsScript: {fileID: 0}
+  addRemoveItems: {fileID: 0}
+--- !u!54 &2174730282508327623
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8757027617949985960}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0

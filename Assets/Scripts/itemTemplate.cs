@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ItemTemplate : MonoBehaviour
 {
-    public Texture2D texture;
+    public GameObject uiTemplate;
     public string description;
     [Header("Base stats")]
     public float damageMultiplier;
