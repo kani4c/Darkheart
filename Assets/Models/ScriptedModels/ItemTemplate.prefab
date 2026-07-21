@@ -130,7 +130,7 @@ MonoBehaviour:
   description: 
   damageMultiplier: 0
   flatDamageAddition: 0
-  movespeedMultiplier: 0
+  movespeedMultiplier: 1
   flatMovespeedAddition: 0
   armorMultiplier: 0
   flatArmorAddition: 0
