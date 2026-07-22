@@ -16,9 +16,6 @@ public class ItemEffects : MonoBehaviour
     private int currentChildrenCheck;
     private int newChildrenCheck;
 
-    public bool test = false; //Remove later
-    public Transform test2; //Remove later
-
     private float valueMultiplier;
 
     private void Awake()
@@ -29,11 +26,6 @@ public class ItemEffects : MonoBehaviour
 
     private void Update()
     {
-        if (test)
-        {
-            moveBetweenItemStorages(test2, false);
-        }
-
         newChildrenCheck = itemStorage.childCount;
         if(newChildrenCheck != currentChildrenCheck)
         {
@@ -144,11 +136,11 @@ public class ItemEffects : MonoBehaviour
     {
         if (moveToActiveStorage && itemStorage.childCount < maxItemsEquipped)
         {
-            itemToMove.SetParent(itemStorageGameObject.transform);
+            itemToMove.SetParent(itemStorageGameObject.transform, true);
         }
         else
         {
-            itemToMove.SetParent(nonActiveItemStorageGameObject.transform);
+            itemToMove.SetParent(nonActiveItemStorageGameObject.transform, true);
         }
     }
 }
