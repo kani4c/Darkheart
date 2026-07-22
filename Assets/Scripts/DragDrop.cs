@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
     [SerializeField] public Canvas canvas;
+    public GameObject correspondingItem;
     public float transparencyWhenBeginningDrag;
     public float transparencyWhenEndingDrag;
 

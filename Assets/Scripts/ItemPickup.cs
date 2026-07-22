@@ -22,7 +22,7 @@ public class ItemPickup : MonoBehaviour
             render.enabled = false;
             itemEffectsScript.moveBetweenItemStorages(parentTransform, true);
             isPickedUp = true;
-            addRemoveItems.addOrRemoveItem(true, UI.uiTemplate);
+            addRemoveItems.addOrRemoveItem(true, this.gameObject);
             itemRigidbody.detectCollisions = false;
         }
     }

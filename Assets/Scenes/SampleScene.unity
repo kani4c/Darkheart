@@ -2118,7 +2118,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1637eb9b9d397b0438cebfbb86f028d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
+  ItemEffects: {fileID: 1842278141}
   occupied: 0
+  active: 0
 --- !u!114 &782098232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3111,15 +3113,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::weapon
   ammoUiScript: {fileID: 925522182}
-  damage: 50
-  timeBetweenShooting: 0.5
+  damage: 34
+  timeBetweenShooting: 0.2
   spread: 0
   range: 100
   reloadTime: 1
   timeBetweenShots: 0
-  magazineSize: 6
+  magazineSize: 40
   bulletsPerTap: 0
-  allowButtonHold: 0
+  allowButtonHold: 1
   bulletsLeft: 0
   reloading: 0
   confidenceScript: {fileID: 1842278139}
@@ -3617,7 +3619,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1637eb9b9d397b0438cebfbb86f028d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
+  ItemEffects: {fileID: 1842278141}
   occupied: 0
+  active: 1
 --- !u!114 &1380037931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4115,7 +4119,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1637eb9b9d397b0438cebfbb86f028d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
+  ItemEffects: {fileID: 1842278141}
   occupied: 0
+  active: 0
 --- !u!114 &1448357637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4247,7 +4253,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1637eb9b9d397b0438cebfbb86f028d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
+  ItemEffects: {fileID: 1842278141}
   occupied: 0
+  active: 0
 --- !u!114 &1466878288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4431,7 +4439,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -366, y: 161}
+  m_AnchoredPosition: {x: -372.3, y: 161}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1517166173
@@ -4481,7 +4489,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1637eb9b9d397b0438cebfbb86f028d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
+  ItemEffects: {fileID: 1842278141}
   occupied: 0
+  active: 1
 --- !u!1 &1529974403
 GameObject:
   m_ObjectHideFlags: 0
@@ -4989,7 +4999,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
       propertyPath: m_Name
-      value: Revolver
+      value: Pistol
       objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: 8c8ee2435bdc2d448b92f756765a6aad, type: 3}
       propertyPath: m_Enabled
@@ -5394,7 +5404,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1637eb9b9d397b0438cebfbb86f028d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
+  ItemEffects: {fileID: 1842278141}
   occupied: 0
+  active: 1
 --- !u!114 &1933847183
 MonoBehaviour:
   m_ObjectHideFlags: 0

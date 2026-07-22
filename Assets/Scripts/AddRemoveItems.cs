@@ -12,6 +12,7 @@ public class AddRemoveItems : MonoBehaviour
             GameObject newUI = Instantiate(uiObject, dragDropUI.transform);
             DragDrop script = newUI.GetComponent<DragDrop>();
             script.canvas = canvas;
+            script.correspondingItem = uiObject;
         }
         else
         {

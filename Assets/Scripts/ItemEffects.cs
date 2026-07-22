@@ -144,11 +144,11 @@ public class ItemEffects : MonoBehaviour
     {
         if (moveToActiveStorage && itemStorage.childCount < maxItemsEquipped)
         {
-            itemToMove.parent = itemStorageGameObject.transform;
+            itemToMove.SetParent(itemStorageGameObject.transform);
         }
         else
         {
-            itemToMove.parent = nonActiveItemStorageGameObject.transform;
+            itemToMove.SetParent(nonActiveItemStorageGameObject.transform);
         }
     }
 }
