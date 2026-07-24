@@ -33,7 +33,6 @@ public class ItemEffects : MonoBehaviour
         jumpCountConstant = movementScript.staticAmountOfJumps;
         currentChildrenCheck = itemStorage.childCount;
         iteratePerItem();
-        Debug.Log(walkSpeedConstant);
     }
 
     private void Update()
@@ -53,7 +52,6 @@ public class ItemEffects : MonoBehaviour
 
         if (script.movespeedMultiplier != 0)
         {
-            Debug.Log(Multiply(walkSpeedConstant, script.movespeedMultiplier, valueMultiplier));
             movementScript.staticWalkSpeed = Multiply(walkSpeedConstant, script.movespeedMultiplier, valueMultiplier);
             movementScript.slideBoostSpeed = Multiply(slideSpeedConstant, script.movespeedMultiplier, valueMultiplier);
             movementScript.dodgeSpeed = Multiply(dodgeSpeedConstant, script.movespeedMultiplier, valueMultiplier);

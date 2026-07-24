@@ -1753,7 +1753,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.847
+      value: 1.48
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1761,30 +1761,50 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9843854
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.12897924
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.11932208
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.010586628
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 14.561
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -14.213
       objectReference: {fileID: 0}
     - target: {fileID: 5754176862279694443, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: -3.057
+      objectReference: {fileID: 0}
+    - target: {fileID: 7012211443347512850, guid: dc759508d74cd824db64af0a492e3176, type: 3}
+      propertyPath: m_Height
+      value: 9.027779
+      objectReference: {fileID: 0}
+    - target: {fileID: 7012211443347512850, guid: dc759508d74cd824db64af0a492e3176, type: 3}
+      propertyPath: m_Radius
+      value: 3.0572572
+      objectReference: {fileID: 0}
+    - target: {fileID: 7012211443347512850, guid: dc759508d74cd824db64af0a492e3176, type: 3}
+      propertyPath: m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7012211443347512850, guid: dc759508d74cd824db64af0a492e3176, type: 3}
+      propertyPath: m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7012211443347512850, guid: dc759508d74cd824db64af0a492e3176, type: 3}
+      propertyPath: m_Center.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7012211443347512850, guid: dc759508d74cd824db64af0a492e3176, type: 3}
@@ -1838,6 +1858,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8757027617949985960, guid: dc759508d74cd824db64af0a492e3176, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1894020948}
+    - targetCorrespondingSourceObject: {fileID: 8757027617949985960, guid: dc759508d74cd824db64af0a492e3176, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1894020953}
   m_SourcePrefab: {fileID: 100100000, guid: dc759508d74cd824db64af0a492e3176, type: 3}
 --- !u!1 &672182909
 GameObject:
@@ -2422,7 +2445,7 @@ CapsuleCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.62399566
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
@@ -5065,7 +5088,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 126
+  m_Constraints: 14
   m_CollisionDetection: 0
 --- !u!114 &1894020950 stripped
 MonoBehaviour:
@@ -5078,6 +5101,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96181c313c1893e46b64b75d1832cc72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemTemplate
+--- !u!114 &1894020953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894020941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58f2e5f830ae31746a0b4e97c6997424, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemRotate
+  rotation: {x: 20, y: 20, z: 20}
 --- !u!1 &1933847180
 GameObject:
   m_ObjectHideFlags: 0
