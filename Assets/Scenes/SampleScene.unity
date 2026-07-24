@@ -5018,6 +5018,7 @@ MonoBehaviour:
   nonActiveItemStorage: {fileID: 1039119675}
   itemStorageGameObject: {fileID: 260812857}
   nonActiveItemStorageGameObject: {fileID: 1039119674}
+  itemReference: {fileID: 8757027617949985960, guid: abfecc48dc89e8d448f22242b46e2181, type: 3}
   maxItemsEquipped: 5
 --- !u!1 &1894020941 stripped
 GameObject:
