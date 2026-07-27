@@ -14,9 +14,6 @@ public class ItemEffects : MonoBehaviour
 
     public int maxItemsEquipped;
 
-    private int currentChildrenCheck;
-    private int newChildrenCheck;
-
     private float walkSpeedConstant, slideSpeedConstant, dodgeSpeedConstant, damageConstant, armorConstant, dodgeCountConstant, jumpCountConstant;
 
     private float valueMultiplier;
@@ -31,18 +28,7 @@ public class ItemEffects : MonoBehaviour
         armorConstant = healthScript.armor;
         dodgeCountConstant = movementScript.maxDodgeCharges;
         jumpCountConstant = movementScript.staticAmountOfJumps;
-        currentChildrenCheck = itemStorage.childCount;
         iteratePerItem();
-    }
-
-    private void Update()
-    {
-        newChildrenCheck = itemStorage.childCount;
-        if(newChildrenCheck != currentChildrenCheck)
-        {
-            iteratePerItem();
-        }
-        currentChildrenCheck = newChildrenCheck;
     }
 
     private void ChangeValues(Transform item)
