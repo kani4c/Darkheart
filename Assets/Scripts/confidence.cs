@@ -40,12 +40,7 @@ public class confidence : MonoBehaviour
 
     private void Awake()
     {
-        timeBetweenShootingConfidence = weaponScript.timeBetweenShooting;
-        timeBetweenShootingStatic = weaponScript.timeBetweenShooting;
-        fireRateLevel1 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel1;
-        fireRateLevel2 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel2;
-        fireRateLevel3 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel3;
-        fireRateLevelMAX = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevelMAX;
+        InitializeFireRate(weaponScript.timeBetweenShooting);
     }
 
     public void addConfidence(int confidenceReward)
@@ -142,5 +137,15 @@ public class confidence : MonoBehaviour
                     break;
             }
         }
+    }
+
+    public void InitializeFireRate(float weaponFireRate)
+    {
+        timeBetweenShootingConfidence = weaponFireRate;
+        timeBetweenShootingStatic = weaponFireRate;
+        fireRateLevel1 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel1;
+        fireRateLevel2 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel2;
+        fireRateLevel3 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel3;
+        fireRateLevelMAX = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevelMAX;
     }
 }

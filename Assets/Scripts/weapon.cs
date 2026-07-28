@@ -9,11 +9,11 @@ public class weapon : MonoBehaviour
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
     public int magazineSize, bulletsPerTap;
     public bool allowButtonHold;
-    public int bulletsLeft;
+    public int bulletsLeft; //Public because of ammo UI
     private int bulletsShot;
 
     private bool shooting, readyToShoot;
-    public bool reloading;
+    public bool reloading; //Public because of ammo UI
     private float timeReloading;
     private float reloadStartTime;
 
