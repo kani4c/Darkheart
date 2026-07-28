@@ -107,9 +107,11 @@ public class WeaponSwap : MonoBehaviour
 
     private void SwapValues(weapon gunReference)
     {
+        Debug.Log(gunReference);
         gunInUseWeaponScript.damage = gunReference.damage;
-        gunInUseWeaponScript.timeBetweenShooting = gunReference.timeBetweenShooting;
-        confidence.InitializeFireRate(gunReference.timeBetweenShooting);
+        gunInUseWeaponScript.timeBetweenShooting = gunReference.timeBetweenShootingStatic;
+        Debug.Log(gunReference.timeBetweenShootingStatic);
+        confidence.InitializeFireRate(gunReference.timeBetweenShootingStatic);
         gunInUseWeaponScript.spread = gunReference.spread;
         gunInUseWeaponScript.range = gunReference.range;
         gunInUseWeaponScript.reloadTime = gunReference.reloadTime;

@@ -141,6 +141,7 @@ public class confidence : MonoBehaviour
 
     public void InitializeFireRate(float weaponFireRate)
     {
+        Debug.Log(weaponFireRate);
         timeBetweenShootingConfidence = weaponFireRate;
         timeBetweenShootingStatic = weaponFireRate;
         fireRateLevel1 = timeBetweenShootingConfidence - (timeBetweenShootingConfidence) * fireRateIncreaseForConfidenceLevel1;

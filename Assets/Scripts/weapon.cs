@@ -7,6 +7,7 @@ public class weapon : MonoBehaviour
 
     public float damage;
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
+    public float timeBetweenShootingStatic;
     public int magazineSize, bulletsPerTap;
     public bool allowButtonHold;
     public int bulletsLeft; //Public because of ammo UI
@@ -22,6 +23,9 @@ public class weapon : MonoBehaviour
     public Transform attackPoint;
     public RaycastHit rayHit;
     public LayerMask whatIsEnemy;
+    public Color raycastColor;
+    public Material raycastTexture;
+    public float raycastSize;
 
     private void Awake()
     {
@@ -106,5 +110,18 @@ public class weapon : MonoBehaviour
         bulletsLeft = magazineSize;
         reloading = false;
         ammoUiScript.UpdateUi();
+    }
+
+    private void RaycastLineRender() //???????
+    {
+        LineRenderer lineRenderer = gameObject.AddComponent<LineRenderer>();
+        lineRenderer.material = new Material(raycastTexture);
+        lineRenderer.startColor = raycastColor;
+        lineRenderer.endColor = raycastColor;
+        lineRenderer.startWidth = raycastSize;
+        lineRenderer.endWidth = raycastSize;
+        lineRenderer.positionCount = 2;
+        lineRenderer.SetPosition(0, new Vector3(0, 0, 0));
+        lineRenderer.SetPosition(1, new Vector3(10,10,10));
     }
 }
