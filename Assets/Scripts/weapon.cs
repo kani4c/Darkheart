@@ -23,10 +23,14 @@ public class weapon : MonoBehaviour
     public Transform attackPoint;
     public RaycastHit rayHit;
     public LayerMask whatIsEnemy;
+
     public Color raycastColor;
     public Material raycastTexture;
     public float raycastSize;
     public LineRenderer lineRenderer;
+    public Transform barrelReference;
+    public float timeToShowRaycastFor;
+    private float timeRaycastIsShown = 0;
 
     private void Awake()
     {
@@ -41,6 +45,17 @@ public class weapon : MonoBehaviour
 
     private void myInput()
     {
+        if (lineRenderer.enabled && timeRaycastIsShown >= timeToShowRaycastFor)
+        {
+            lineRenderer.enabled = false;
+            timeRaycastIsShown = 0;
+        }
+        else
+        if (lineRenderer.enabled)
+        {
+            timeRaycastIsShown = Time.deltaTime;
+        }
+
         timeBetweenShooting = confidenceScript.timeBetweenShootingConfidence;
 
         if (allowButtonHold) shooting = Input.GetKey(KeyCode.Mouse0);
@@ -82,14 +97,13 @@ public class weapon : MonoBehaviour
         Vector3 direction = fpsCam.transform.forward + new Vector3(x, y, 0);
 
         
-        if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range, whatIsEnemy))
+        if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range))
         {
             if (rayHit.collider.CompareTag("Enemy"))
             {
                 rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
             }
         }
-        Debug.Log(rayHit.point);
         RaycastLineRender(rayHit.point);
 
         bulletsLeft--;
@@ -118,6 +132,7 @@ public class weapon : MonoBehaviour
 
     private void RaycastLineRender(Vector3 endPoint) //??????? i fucking hate linerender this shit sucks
     {
+        lineRenderer.SetPosition(0, barrelReference.position);
         lineRenderer.SetPosition(1, endPoint);
         lineRenderer.enabled = true;
     }

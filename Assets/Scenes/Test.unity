@@ -1368,6 +1368,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1721134514}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 570352130}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
       insertIndex: -1
@@ -1421,6 +1424,8 @@ MonoBehaviour:
   raycastTexture: {fileID: 2100000, guid: af95911e7ed7c4f4e8798661fdbbf00f, type: 2}
   raycastSize: 0.2
   lineRenderer: {fileID: 1938650506}
+  barrelReference: {fileID: 570352130}
+  timeToShowRaycastFor: 1
 --- !u!114 &562028031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1438,6 +1443,37 @@ MonoBehaviour:
   confidence: {fileID: 1952946168}
   gunInUse: {fileID: 562028029}
   gunStorage: {fileID: 645614114}
+--- !u!1 &570352129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 570352130}
+  m_Layer: 0
+  m_Name: barrelReference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &570352130
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570352129}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.85, z: 1.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 562028028}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &587118566
 GameObject:
   m_ObjectHideFlags: 0
@@ -2739,6 +2775,8 @@ MonoBehaviour:
   raycastTexture: {fileID: 0}
   raycastSize: 0
   lineRenderer: {fileID: 1938650506}
+  barrelReference: {fileID: 570352130}
+  timeToShowRaycastFor: 1
 --- !u!1 &1074465336
 GameObject:
   m_ObjectHideFlags: 0
@@ -5837,7 +5875,7 @@ LineRenderer:
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
-  m_UseWorldSpace: 0
+  m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
 --- !u!1 &1952946167
@@ -6239,6 +6277,8 @@ MonoBehaviour:
   raycastTexture: {fileID: 0}
   raycastSize: 0
   lineRenderer: {fileID: 1938650506}
+  barrelReference: {fileID: 570352130}
+  timeToShowRaycastFor: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
