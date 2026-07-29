@@ -26,6 +26,7 @@ public class weapon : MonoBehaviour
     public Color raycastColor;
     public Material raycastTexture;
     public float raycastSize;
+    public LineRenderer lineRenderer;
 
     private void Awake()
     {
@@ -80,6 +81,7 @@ public class weapon : MonoBehaviour
         //Calculate direction with spread
         Vector3 direction = fpsCam.transform.forward + new Vector3(x, y, 0);
 
+        
         if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range, whatIsEnemy))
         {
             if (rayHit.collider.CompareTag("Enemy"))
@@ -87,6 +89,8 @@ public class weapon : MonoBehaviour
                 rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
             }
         }
+        Debug.Log(rayHit.point);
+        RaycastLineRender(rayHit.point);
 
         bulletsLeft--;
         bulletsShot--;
@@ -112,16 +116,9 @@ public class weapon : MonoBehaviour
         ammoUiScript.UpdateUi();
     }
 
-    private void RaycastLineRender() //???????
+    private void RaycastLineRender(Vector3 endPoint) //??????? i fucking hate linerender this shit sucks
     {
-        LineRenderer lineRenderer = gameObject.AddComponent<LineRenderer>();
-        lineRenderer.material = new Material(raycastTexture);
-        lineRenderer.startColor = raycastColor;
-        lineRenderer.endColor = raycastColor;
-        lineRenderer.startWidth = raycastSize;
-        lineRenderer.endWidth = raycastSize;
-        lineRenderer.positionCount = 2;
-        lineRenderer.SetPosition(0, new Vector3(0, 0, 0));
-        lineRenderer.SetPosition(1, new Vector3(10,10,10));
+        lineRenderer.SetPosition(1, endPoint);
+        lineRenderer.enabled = true;
     }
 }
