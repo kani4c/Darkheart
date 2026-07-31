@@ -31,6 +31,7 @@ public class weapon : MonoBehaviour
     public Transform barrelReference;
     public float timeToShowRaycastFor;
     private float timeRaycastIsShown = 0;
+    private bool raycastVisibilityDecay = false;
 
     private void Awake()
     {
@@ -40,21 +41,16 @@ public class weapon : MonoBehaviour
 
     private void Update()
     {
+        if (Time.time >= timeRaycastIsShown + timeToShowRaycastFor && raycastVisibilityDecay)
+        {
+            lineRenderer.enabled = false;
+            raycastVisibilityDecay = false;
+        }
         myInput();
     }
 
     private void myInput()
     {
-        if (lineRenderer.enabled && timeRaycastIsShown >= timeToShowRaycastFor)
-        {
-            lineRenderer.enabled = false;
-            timeRaycastIsShown = 0;
-        }
-        else
-        if (lineRenderer.enabled)
-        {
-            timeRaycastIsShown = Time.deltaTime;
-        }
 
         timeBetweenShooting = confidenceScript.timeBetweenShootingConfidence;
 
@@ -78,7 +74,7 @@ public class weapon : MonoBehaviour
         if (reloading)
         {
             timeReloading = Time.time - reloadStartTime;
-            if(timeReloading >= reloadTime)
+            if (timeReloading >= reloadTime)
             {
                 Reload();
             }
@@ -96,7 +92,7 @@ public class weapon : MonoBehaviour
         //Calculate direction with spread
         Vector3 direction = fpsCam.transform.forward + new Vector3(x, y, 0);
 
-        
+
         if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range))
         {
             if (rayHit.collider.CompareTag("Enemy"))
@@ -117,7 +113,7 @@ public class weapon : MonoBehaviour
         }
         ammoUiScript.UpdateUi();
     }
-    
+
     private void ResetShot()
     {
         readyToShoot = true;
@@ -130,10 +126,12 @@ public class weapon : MonoBehaviour
         ammoUiScript.UpdateUi();
     }
 
-    private void RaycastLineRender(Vector3 endPoint) //??????? i fucking hate linerender this shit sucks
+    private void RaycastLineRender(Vector3 endPoint) //i fucking hate linerender this shit sucks
     {
         lineRenderer.SetPosition(0, barrelReference.position);
         lineRenderer.SetPosition(1, endPoint);
         lineRenderer.enabled = true;
+        raycastVisibilityDecay = true;
+        timeRaycastIsShown = Time.time;
     }
 }

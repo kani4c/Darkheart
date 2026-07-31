@@ -25,6 +25,7 @@ public class WeaponSwap : MonoBehaviour
             if(gunStorageTransform.GetChild(i) != null)
             {
                 Transform gun = gunStorageTransform.GetChild(i);
+                gun.GetComponent<weapon>().enabled = false;
                 gunStorageArray.Add(gun);
             }
         }

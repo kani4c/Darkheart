@@ -1504,7 +1504,7 @@ MonoBehaviour:
   raycastSize: 0.2
   lineRenderer: {fileID: 1938650506}
   barrelReference: {fileID: 570352130}
-  timeToShowRaycastFor: 1
+  timeToShowRaycastFor: 0.025
 --- !u!114 &562028031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2855,7 +2855,7 @@ MonoBehaviour:
   raycastSize: 0
   lineRenderer: {fileID: 1938650506}
   barrelReference: {fileID: 570352130}
-  timeToShowRaycastFor: 1
+  timeToShowRaycastFor: 0
 --- !u!1 &1074465336
 GameObject:
   m_ObjectHideFlags: 0
@@ -6357,7 +6357,7 @@ MonoBehaviour:
   raycastSize: 0
   lineRenderer: {fileID: 1938650506}
   barrelReference: {fileID: 570352130}
-  timeToShowRaycastFor: 1
+  timeToShowRaycastFor: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
