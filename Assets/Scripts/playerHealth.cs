@@ -8,6 +8,7 @@ public class playerHealth : MonoBehaviour
     public projectileAge projectileScript;
     public confidence confidenceScript;
     public playerMovement movementScript;
+    public HealthUI healthUIScript;
     public RawImage deathIcon;
     public TextMeshProUGUI deathText;
 
@@ -29,6 +30,7 @@ public class playerHealth : MonoBehaviour
         if (!movementScript.isInvincible)
         {
             health = health - (damage - (damage * (armor * percentageReductionPerUnitOfArmor)));
+            healthUIScript.changeText();
             if (health <= 0)
             {
                 isDead = true;

@@ -17,7 +17,8 @@ public class enemyAI : MonoBehaviour
     private bool walkPointSet;
     public float walkPointRange;
 
-    public float timeBetweenAttacks;
+    public float timeBetweenAttackMinimumRange;
+    public float timeBetweenAttackMaximumRange;
 
     private bool alreadyAttacked;
 
@@ -144,7 +145,7 @@ public class enemyAI : MonoBehaviour
             projectileScript.enemyDamage = staticDamage;
 
             alreadyAttacked = true;
-            Invoke(nameof(ResetAttack), timeBetweenAttacks);
+            Invoke(nameof(ResetAttack), Random.Range(timeBetweenAttackMinimumRange, timeBetweenAttackMaximumRange));
         }
     }
 

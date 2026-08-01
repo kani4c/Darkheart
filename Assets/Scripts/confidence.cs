@@ -88,7 +88,7 @@ public class confidence : MonoBehaviour
             timeSinceLastDecay = Time.time - timeDecayStarted;
             if (timeSinceLastDecay >= secondsPerDecay)
             {
-                if(totalConfidence < totalConfidenceCap)
+                if(totalConfidence <= totalConfidenceCap) //This must be a <= operator or it will break when it hits max confidence
                 {
                     totalConfidence = totalConfidence - confidenceDecayedPerSecond;
                     timeDecayStarted = 0;
