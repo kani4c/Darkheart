@@ -13,29 +13,29 @@ public class confidenceUI : MonoBehaviour
     public string textForLevel3;
     public string textForLevelMAX;
 
-    private const float confidenceRequirementFor1 = 75f;
-    private const float confidenceRequirementFor2 = 150f;
-    private const float confidenceRequirementFor3 = 225f;
-    private const float confidenceRequirementForMAX = 300f;
+    private const float CONFIDENCEREQUIREMENTFOR1 = 75f;
+    private const float CONFIDENCEREQUIREMENTFOR2 = 150f;
+    private const float CONFIDENCEREQUIREMENTFOR3 = 225f;
+    private const float CONFIDENCEREQUIREMENTFORMAX = 300f;
 
     public void updateConfidenceUI(float confidence)
     {
         textMeshProComponent.text = confidence.ToString();
         switch (confidence)
         {
-            case >= confidenceRequirementFor1 when confidence < confidenceRequirementFor2:
+            case >= CONFIDENCEREQUIREMENTFOR1 when confidence < CONFIDENCEREQUIREMENTFOR2:
                 textMeshProComponentForLevel.text = textForLevel1;
                 break;
-            case >= confidenceRequirementFor2 when confidence < confidenceRequirementFor3:
+            case >= CONFIDENCEREQUIREMENTFOR2 when confidence < CONFIDENCEREQUIREMENTFOR3:
                 textMeshProComponentForLevel.text = textForLevel2;
                 break;
-            case >= confidenceRequirementFor3 when confidence < confidenceRequirementForMAX:
+            case >= CONFIDENCEREQUIREMENTFOR3 when confidence < CONFIDENCEREQUIREMENTFORMAX:
                 textMeshProComponentForLevel.text = textForLevel3;
                 break;
-            case >= confidenceRequirementForMAX:
+            case >= CONFIDENCEREQUIREMENTFORMAX:
                 textMeshProComponentForLevel.text = textForLevelMAX;
                 break;
-            case < confidenceRequirementFor1:
+            case < CONFIDENCEREQUIREMENTFOR1:
                 textMeshProComponentForLevel.text = textForLevel0;
                 break;
         }

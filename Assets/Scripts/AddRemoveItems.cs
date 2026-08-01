@@ -14,9 +14,5 @@ public class AddRemoveItems : MonoBehaviour
             script.canvas = canvas;
             script.correspondingItem = item;
         }
-        else
-        {
-
-        }
     }
 }

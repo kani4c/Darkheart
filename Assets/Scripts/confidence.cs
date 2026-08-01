@@ -11,10 +11,10 @@ public class confidence : MonoBehaviour
     public bool adjustConvidenceLevel = false;
     private bool isMaxConfidence = false;
 
-    private const float confidenceRequirementFor1 = 75f;
-    private const float confidenceRequirementFor2 = 150f;
-    private const float confidenceRequirementFor3 = 225f;
-    private const float confidenceRequirementForMAX = 300f;
+    private const float CONFIDENCEREQUIREMENTFOR1 = 75f;
+    private const float CONFIDENCEREQUIREMENTFOR2 = 150f;
+    private const float CONFIDENCEREQUIREMENTFOR3 = 225f;
+    private const float CONFIDENCEREQUIREMENTFORMAX = 300f;
     public float fireRateIncreaseForConfidenceLevel1;
     public float fireRateIncreaseForConfidenceLevel2;
     public float fireRateIncreaseForConfidenceLevel3;
@@ -110,27 +110,27 @@ public class confidence : MonoBehaviour
         {
             switch (totalConfidence)
             {
-                case >= confidenceRequirementFor1 when totalConfidence < confidenceRequirementFor2:
+                case >= CONFIDENCEREQUIREMENTFOR1 when totalConfidence < CONFIDENCEREQUIREMENTFOR2:
                     timeBetweenShootingConfidence = fireRateLevel1;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
-                case >= confidenceRequirementFor2 when totalConfidence < confidenceRequirementFor3:
+                case >= CONFIDENCEREQUIREMENTFOR2 when totalConfidence < CONFIDENCEREQUIREMENTFOR3:
                     timeBetweenShootingConfidence = fireRateLevel2;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
-                case >= confidenceRequirementFor3 when totalConfidence < confidenceRequirementForMAX:
+                case >= CONFIDENCEREQUIREMENTFOR3 when totalConfidence < CONFIDENCEREQUIREMENTFORMAX:
                     timeBetweenShootingConfidence = fireRateLevel3;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
-                case >= confidenceRequirementForMAX when totalConfidence < totalConfidenceCap:
+                case >= CONFIDENCEREQUIREMENTFORMAX when totalConfidence < totalConfidenceCap:
                     timeBetweenShootingConfidence = fireRateLevelMAX;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
                     break;
-                case < confidenceRequirementFor1:
+                case < CONFIDENCEREQUIREMENTFOR1:
                     timeBetweenShootingConfidence = timeBetweenShootingStatic;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
