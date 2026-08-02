@@ -10755,6 +10755,9 @@ MonoBehaviour:
   healthRegenPerSecondConfidenceLevel2: 1.5
   healthRegenPerSecondConfidenceLevel3: 2
   healthRegenPerSecondConfidenceLevelMAX: 4
+  regenerationAmount: 5
+  regenerationIntervalInSeconds: 1
+  delayTillRegen: 3
 --- !u!143 &1952946173
 CharacterController:
   m_ObjectHideFlags: 0
