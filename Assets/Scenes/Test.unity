@@ -10654,6 +10654,7 @@ MonoBehaviour:
   fireRateIncreaseForConfidenceLevel2: 0.4
   fireRateIncreaseForConfidenceLevel3: 0.6
   fireRateIncreaseForConfidenceLevelMAX: 0.75
+  confidenceLevel: 0
   confidenceDecayedPerSecond: 7
   secondsPerDecay: 1
   timeBetweenShootingConfidence: 0
@@ -10751,11 +10752,11 @@ MonoBehaviour:
   health: 100
   armor: 0
   percentageReductionPerUnitOfArmor: 0.01
-  healthRegenPerSecondConfidenceLevel1: 1
-  healthRegenPerSecondConfidenceLevel2: 1.5
-  healthRegenPerSecondConfidenceLevel3: 2
-  healthRegenPerSecondConfidenceLevelMAX: 4
-  regenerationAmount: 5
+  regenerationMultiplierForLevel1: 2
+  regenerationMultiplierForLevel2: 3
+  regenerationMultiplierForLevel3: 4
+  regenerationMultiplierForLevelMAX: 5
+  regenerationAmount: 1
   regenerationIntervalInSeconds: 1
   delayTillRegen: 3
 --- !u!143 &1952946173

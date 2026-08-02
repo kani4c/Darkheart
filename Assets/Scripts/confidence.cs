@@ -1,4 +1,4 @@
-using UnityEngine;
+ using UnityEngine;
 
 public class confidence : MonoBehaviour
 {
@@ -23,6 +23,7 @@ public class confidence : MonoBehaviour
     private float fireRateLevel2;
     private float fireRateLevel3;
     private float fireRateLevelMAX;
+    public int confidenceLevel = 0; //Public because it needs to be accessed by the playerHealth class
 
     public float confidenceDecayedPerSecond;
     public float secondsPerDecay;
@@ -114,26 +115,31 @@ public class confidence : MonoBehaviour
                     timeBetweenShootingConfidence = fireRateLevel1;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
+                    confidenceLevel = 1;
                     break;
                 case >= CONFIDENCEREQUIREMENTFOR2 when totalConfidence < CONFIDENCEREQUIREMENTFOR3:
                     timeBetweenShootingConfidence = fireRateLevel2;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
+                    confidenceLevel = 2;
                     break;
                 case >= CONFIDENCEREQUIREMENTFOR3 when totalConfidence < CONFIDENCEREQUIREMENTFORMAX:
                     timeBetweenShootingConfidence = fireRateLevel3;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
+                    confidenceLevel = 3;
                     break;
                 case >= CONFIDENCEREQUIREMENTFORMAX when totalConfidence < totalConfidenceCap:
                     timeBetweenShootingConfidence = fireRateLevelMAX;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
+                    confidenceLevel = 4;
                     break;
                 case < CONFIDENCEREQUIREMENTFOR1:
                     timeBetweenShootingConfidence = timeBetweenShootingStatic;
                     adjustConvidenceLevel = false;
                     confidenceUI.updateConfidenceUI(totalConfidence);
+                    confidenceLevel = 0;
                     break;
             }
         }
