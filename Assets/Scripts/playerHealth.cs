@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class playerHealth : MonoBehaviour
 {
+    public GeneralFunctions GeneralFunctions;
+
     public enemyAI enemyScript;
     public projectileAge projectileScript;
     public confidence confidenceScript;
@@ -100,26 +102,7 @@ public class playerHealth : MonoBehaviour
     private float calculateRegenerationAmount()
     {
         confidenceLevel = confidenceScript.confidenceLevel;
-        switch (confidenceLevel)
-        {
-            case 0:
-                internalRegenerationAmount = regenerationAmount;
-                break;
-            case 1:
-                internalRegenerationAmount = regenerationAmount * regenerationMultiplierForLevel1;
-                break;
-            case 2:
-                internalRegenerationAmount = regenerationAmount * regenerationMultiplierForLevel2;
-                break;
-            case 3:
-                internalRegenerationAmount = regenerationAmount * regenerationMultiplierForLevel3;
-                break;
-            case 4:
-                internalRegenerationAmount = regenerationAmount * regenerationMultiplierForLevelMAX;
-                break;
-        }
-
-        return internalRegenerationAmount;
+        return GeneralFunctions.confidenceMultiplierCalculation(confidenceLevel, regenerationAmount, regenerationMultiplierForLevel1, regenerationMultiplierForLevel2, regenerationMultiplierForLevel3, regenerationMultiplierForLevelMAX); ;
     }
 
     public void Update()

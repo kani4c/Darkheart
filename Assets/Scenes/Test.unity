@@ -10742,6 +10742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0555e2047cc6d214e9d937285c39175a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::playerHealth
+  GeneralFunctions: {fileID: 2125107832}
   enemyScript: {fileID: 322879488}
   projectileScript: {fileID: -6632786014503497543, guid: 162a9e0c26dba5b4e90d91a5c7cfe948, type: 3}
   confidenceScript: {fileID: 1952946168}
@@ -11409,6 +11410,54 @@ Transform:
   - {fileID: 321247832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2125107831
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2125107833}
+  - component: {fileID: 2125107832}
+  m_Layer: 5
+  m_Name: Global Scripts
+  m_TagString: Untagged
+  m_Icon: {fileID: 2800000, guid: 31d206dcb4d01ca4295149458ec19c38, type: 3}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2125107832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125107831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1de922b70d3fe4c46a850fa3a44a607d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GeneralFunctions
+--- !u!224 &2125107833
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125107831}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 588.5, y: 332}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -11421,6 +11470,7 @@ SceneRoots:
   - {fileID: 1251966484}
   - {fileID: 1106499938}
   - {fileID: 753950571}
+  - {fileID: 2125107833}
   - {fileID: 62470168}
   - {fileID: 1728142821}
   - {fileID: 283171257}
