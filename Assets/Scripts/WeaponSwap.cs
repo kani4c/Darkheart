@@ -37,7 +37,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[0] != null)
             {
-                SwapValues(gunStorageArray[0].GetComponent<weapon>());
+                swapToGun(gunStorageArray[0]);
             }
         }
 
@@ -45,7 +45,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[1] != null)
             {
-                SwapValues(gunStorageArray[1].GetComponent<weapon>());
+                swapToGun(gunStorageArray[1]);
             }
         }
 
@@ -53,7 +53,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[2] != null)
             {
-                SwapValues(gunStorageArray[2].GetComponent<weapon>());
+                swapToGun(gunStorageArray[2]); ;
             }
         }
 
@@ -61,7 +61,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[3] != null)
             {
-                SwapValues(gunStorageArray[3].GetComponent<weapon>());
+                swapToGun(gunStorageArray[3]); ;
             }
         }
 
@@ -69,7 +69,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[4] != null)
             {
-                SwapValues(gunStorageArray[4].GetComponent<weapon>());
+                swapToGun(gunStorageArray[4]);
             }
         }
 
@@ -77,7 +77,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[5] != null)
             {
-                SwapValues(gunStorageArray[5].GetComponent<weapon>());
+                swapToGun(gunStorageArray[5]);
             }
         }
 
@@ -85,7 +85,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[6] != null)
             {
-                SwapValues(gunStorageArray[6].GetComponent<weapon>());
+                swapToGun(gunStorageArray[6]);
             }
         }
 
@@ -93,7 +93,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[7] != null)
             {
-                SwapValues(gunStorageArray[7].GetComponent<weapon>());
+                swapToGun(gunStorageArray[7]);
             }
         }
 
@@ -101,7 +101,7 @@ public class WeaponSwap : MonoBehaviour
         {
             if (gunStorageArray[8] != null)
             {
-                SwapValues(gunStorageArray[8].GetComponent<weapon>());
+                swapToGun(gunStorageArray[8]);
             }
         }
     }
@@ -112,7 +112,6 @@ public class WeaponSwap : MonoBehaviour
         gunInUseWeaponScript.damage = gunReference.damage;
         gunInUseWeaponScript.timeBetweenShooting = gunReference.timeBetweenShootingStatic;
         Debug.Log(gunReference.timeBetweenShootingStatic);
-        confidence.InitializeFireRate(gunReference.timeBetweenShootingStatic);
         gunInUseWeaponScript.spread = gunReference.spread;
         gunInUseWeaponScript.range = gunReference.range;
         gunInUseWeaponScript.reloadTime = gunReference.reloadTime;
@@ -121,5 +120,12 @@ public class WeaponSwap : MonoBehaviour
         gunInUseWeaponScript.bulletsPerTap = gunReference.bulletsPerTap;
         gunInUseWeaponScript.allowButtonHold = gunReference.allowButtonHold;
         ammoUI.UpdateUi();
+    }
+
+    private void swapToGun(Transform gunObject)
+    {
+        weapon gun = gunObject.GetComponent<weapon>();
+        SwapValues(gun);
+        confidence.InitializeFireRate(gun.timeBetweenShootingStatic);
     }
 }
