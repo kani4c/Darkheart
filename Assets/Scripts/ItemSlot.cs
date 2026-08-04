@@ -11,8 +11,10 @@ public class ItemSlot : MonoBehaviour, IDropHandler
 
     public void OnDrop(PointerEventData eventData)
     {
+        Debug.Log(eventData);
         if(eventData.pointerDrag != null)
         {
+            Debug.Log(eventData.pointerDrag);
             eventData.pointerDrag.GetComponent<RectTransform>().anchoredPosition = GetComponent<RectTransform>().anchoredPosition;
         }
 

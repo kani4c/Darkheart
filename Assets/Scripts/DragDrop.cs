@@ -9,11 +9,13 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     public GameObject correspondingItem;
     public float transparencyWhenBeginningDrag;
     public float transparencyWhenEndingDrag;
+    private Vector3 savedPosition;
 
     public string currentItemSlot;
 
     private RectTransform rectTransform;
     public CanvasGroup canvasGroup;
+    public bool occupyingSlot;
 
     private void Awake()
     {
@@ -22,6 +24,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        savedPosition = rectTransform.position;
         canvasGroup.alpha = transparencyWhenBeginningDrag;
         canvasGroup.blocksRaycasts = false;
     }
@@ -39,5 +42,10 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
 
     public void OnPointerDown(PointerEventData eventData){
 
+    }
+
+    public void sendToOriginalPosition()
+    {
+        rectTransform.position = savedPosition;
     }
 }
