@@ -24,6 +24,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        occupyingSlot = false;
         savedPosition = rectTransform.position;
         canvasGroup.alpha = transparencyWhenBeginningDrag;
         canvasGroup.blocksRaycasts = false;
@@ -41,7 +42,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     }
 
     public void OnPointerDown(PointerEventData eventData){
-
+        Debug.Log(occupyingSlot);
     }
 
     public void sendToOriginalPosition()

@@ -6,25 +6,30 @@ using UnityEngine.EventSystems;
 public class ItemSlot : MonoBehaviour, IDropHandler
 {
     public ItemEffects ItemEffects;
-    public bool occupied = false; //use later at some point
+    public GameObject item;
+    public bool occupied = false;
     public bool active = false;
 
     public void OnDrop(PointerEventData eventData)
     {
-        Debug.Log(eventData);
-        if(eventData.pointerDrag != null)
+        if (!occupied)
         {
-            Debug.Log(eventData.pointerDrag);
-            eventData.pointerDrag.GetComponent<RectTransform>().anchoredPosition = GetComponent<RectTransform>().anchoredPosition;
-        }
+            if (eventData.pointerDrag != null)
+            {
+                item = eventData.pointerDrag;
+                item.GetComponent<RectTransform>().anchoredPosition = GetComponent<RectTransform>().anchoredPosition;
+                item.GetComponent<DragDrop>().occupyingSlot = true;
+                occupied = true;
+            }
 
-        if (active)
-        {
-            ItemEffects.moveBetweenItemStorages(eventData.pointerDrag.GetComponent<DragDrop>().correspondingItem.transform,true);
-        }
-        else
-        {
-            ItemEffects.moveBetweenItemStorages(eventData.pointerDrag.GetComponent<DragDrop>().correspondingItem.transform, false);
+            if (active)
+            {
+                ItemEffects.moveBetweenItemStorages(item.GetComponent<DragDrop>().correspondingItem.transform, true);
+            }
+            else
+            {
+                ItemEffects.moveBetweenItemStorages(item.GetComponent<DragDrop>().correspondingItem.transform, false);
+            }
         }
     }
 }
