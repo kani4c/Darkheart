@@ -1,4 +1,4 @@
- using UnityEngine;
+using UnityEngine;
 
 public class confidence : MonoBehaviour
 {
@@ -34,7 +34,7 @@ public class confidence : MonoBehaviour
     public float timeBetweenShootingConfidence;
     private float timeBetweenShootingStatic;
 
-    
+
 
 
 
@@ -82,14 +82,14 @@ public class confidence : MonoBehaviour
     {
         if (isDecaying)
         {
-            if(timeDecayStarted == 0)
+            if (timeDecayStarted == 0)
             {
                 timeDecayStarted = Time.time;
             }
             timeSinceLastDecay = Time.time - timeDecayStarted;
             if (timeSinceLastDecay >= secondsPerDecay)
             {
-                if(totalConfidence <= totalConfidenceCap) //This must be a <= operator or it will break when it hits max confidence
+                if (totalConfidence <= totalConfidenceCap) //This must be a <= operator or it will break when it hits max confidence
                 {
                     totalConfidence = totalConfidence - confidenceDecayedPerSecond;
                     timeDecayStarted = 0;

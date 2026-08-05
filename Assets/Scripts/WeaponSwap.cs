@@ -1,8 +1,5 @@
-using System.Linq;
-using Unity.VisualScripting;
-using UnityEngine;
-using UnityEngine.UIElements;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class WeaponSwap : MonoBehaviour
 {
@@ -20,9 +17,9 @@ public class WeaponSwap : MonoBehaviour
         gunStorageTransform = gunStorage.transform;
         gunInUseWeaponScript = gunInUse.GetComponent<weapon>();
 
-        for(int i = 0; i < gunStorageTransform.childCount; i++)
+        for (int i = 0; i < gunStorageTransform.childCount; i++)
         {
-            if(gunStorageTransform.GetChild(i) != null)
+            if (gunStorageTransform.GetChild(i) != null)
             {
                 Transform gun = gunStorageTransform.GetChild(i);
                 gun.GetComponent<weapon>().enabled = false;

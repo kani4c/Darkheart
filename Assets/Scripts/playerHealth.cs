@@ -1,7 +1,5 @@
-using NUnit.Framework.Constraints;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class playerHealth : MonoBehaviour
@@ -74,28 +72,38 @@ public class playerHealth : MonoBehaviour
             {
                 if (!beginRegenerationIntervals)
                 {
-                    timeOfLastRegen = Time.time;
-                    health = health + calculateRegenerationAmount();
-                    beginRegenerationIntervals = true;
-                    healthUIScript.changeText();
-                    if(health >= maxHealthStatic)
-                    {
-                        health = maxHealthStatic;
-                        timeStartedRegenerating = 0;
-                        isRegenerating = false;
-                        healthUIScript.changeText();
-                    }
+                    beginRegenerationInterval();
                 }
                 else
                 {
-                    if (Time.time >= timeOfLastRegen + regenerationIntervalInSeconds)
-                    {
-                        beginRegenerationIntervals = false;
-                        healthUIScript.changeText();
-                    }
+                    endRegenerationInterval();
                 }
             }
 
+        }
+    }
+
+    private void beginRegenerationInterval()
+    {
+        timeOfLastRegen = Time.time;
+        health = health + calculateRegenerationAmount();
+        beginRegenerationIntervals = true;
+        healthUIScript.changeText();
+        if (health >= maxHealthStatic)
+        {
+            health = maxHealthStatic;
+            timeStartedRegenerating = 0;
+            isRegenerating = false;
+            healthUIScript.changeText();
+        }
+    }
+
+    private void endRegenerationInterval()
+    {
+        if (Time.time >= timeOfLastRegen + regenerationIntervalInSeconds)
+        {
+            beginRegenerationIntervals = false;
+            healthUIScript.changeText();
         }
     }
 

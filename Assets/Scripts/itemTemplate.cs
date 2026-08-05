@@ -1,4 +1,3 @@
-using Unity.Hierarchy;
 using UnityEngine;
 
 public class ItemTemplate : MonoBehaviour
@@ -27,5 +26,5 @@ public class ItemTemplate : MonoBehaviour
     public int undyingCharges;
     [Header("Other")]
     public float multiplierScale; //For items that multiplies the values for other items
-    
+
 }
