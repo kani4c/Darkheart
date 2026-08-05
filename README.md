@@ -13,6 +13,7 @@ Here are some rules when it comes to the code:
        -Installed Post Processing package
        -Bullet tracers will now glow
   6. If the commit can be summarized in the title, its fine to not have a description.
+  7. Try not to have more than 3 layers of nesting if possible
 
 Credits:
 Cole Hayes - Game Director, Lead Programmer
