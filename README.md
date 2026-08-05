@@ -8,12 +8,12 @@ Here are some rules when it comes to the code:
        -Constant variables are like this "IMPORTANTNAME"
        -Script references are like this "importantNameScript"
        -And everything else is like this "importantName"
-  4. Commit titles should fit within the bar in GitHub desktop. i.e. less than 50 characters
-  5. Commit descriptions should be structured like a list of changes. e.g.:
+  3. Commit titles should fit within the bar in GitHub desktop. i.e. less than 50 characters
+  4. Commit descriptions should be structured like a list of changes. e.g.:
        -Installed Post Processing package
        -Bullet tracers will now glow
-  6. If the commit can be summarized in the title, its fine to not have a description.
-  7. Try not to have more than 3 layers of nesting if possible
+  5. If the commit can be summarized in the title, its fine to not have a description.
+  6. Try not to have more than 3 layers of nesting if possible
 
 Credits:
 Cole Hayes - Game Director, Lead Programmer
