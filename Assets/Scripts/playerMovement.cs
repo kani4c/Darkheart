@@ -81,8 +81,8 @@ public class playerMovement : MonoBehaviour
 
     void Start()
 
-    { 
-        
+    {
+
         dodgeCharges = maxDodgeCharges;
 
         characterController = GetComponent<CharacterController>();
@@ -90,197 +90,201 @@ public class playerMovement : MonoBehaviour
         playerTransform = GetComponent<Transform>();
 
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-}
+    }
 
-    void Update()
-
+    private void dodgeCharging()
     {
-
-        groundedAtStartOfFrame = characterController.isGrounded;
-
-        if (characterController.isGrounded)
+        timeSinceLastDodge = Time.time - dodgeCooldownStartTime;
+        if (timeSinceLastDodge > dodgeCooldown)
         {
-            amountOfJumps = 0;
-        }
-
-        if (yAxisCheck > characterController.transform.position.y)
-        {
-            if(yAxisCheck > yAxisFloorForGravityBoostToSliding)
+            dodgeCharges += 1;
+            timeSinceLastDodge = 0;
+            dodgeCooldownStartTime = 0;
+            if (dodgeCharges == maxDodgeCharges)
             {
-                if (Input.GetKey(KeyCode.LeftControl) && canMove && characterController.isGrounded)
-                {
-                    walkSpeed = slideBoostSpeed;
-                    isMovingNegativeOnYAxis = true;
-                }
+                dodgesCharging = false;
             }
         }
-        else
+    }
+        void Update()
+
         {
-            isMovingNegativeOnYAxis = false;
-        }
 
-        yAxisCheck = playerTransform.transform.position.y;
+            groundedAtStartOfFrame = characterController.isGrounded;
 
-
-        if (Input.GetKeyDown(KeyCode.LeftControl))
-        {
             if (characterController.isGrounded)
             {
-                startTime = Time.time;
-                isBoosted = true;
+                amountOfJumps = 0;
             }
-        }
 
-        if (isBoosted == true && isMovingNegativeOnYAxis == false && isDodging == false)
-        {
-            timeSinceStarted = Time.time - startTime;
-
-            percentageComplete = Mathf.Lerp(timeSinceStarted, endTime, lerpInterval);
-
-            walkSpeed = slideBoostSpeed + ((slideBoostSpeed - staticWalkSpeed) * -percentageComplete);
-            if (timeSinceStarted >= endTime)
+            if (yAxisCheck > characterController.transform.position.y)
             {
-                isBoosted = false;
-            }
-        }
-
-        Vector3 forward = transform.TransformDirection(Vector3.forward);
-
-        Vector3 right = transform.TransformDirection(Vector3.right);
-
-
-        float curSpeedX = canMove ? (walkSpeed) * Input.GetAxis("Vertical") : 0;
-
-        float curSpeedY = canMove ? (walkSpeed) * Input.GetAxis("Horizontal") : 0;
-
-        float movementDirectionY = moveDirection.y;
-
-        moveDirection = (forward * curSpeedX) + (right * curSpeedY);
-
-
-        if (Input.GetKeyDown(KeyCode.Space) && canMove && amountOfJumps < staticAmountOfJumps)
-        {
-
-            moveDirection.y = jumpPower;
-            amountOfJumps++;
-        }
-        else
-        {
-                moveDirection.y = movementDirectionY;
-        }
-
-
-        if (!characterController.isGrounded)
-        {
-
-            moveDirection.y -= gravity * Time.deltaTime;
-
-        }
-
-        if (Input.GetKey(KeyCode.LeftControl) && canMove)
-        {
-
-            characterController.height = crouchHeight;
-
-        }
-        else
-        {
-
-            characterController.height = defaultHeight;
-
-            walkSpeed = staticWalkSpeed;
-
-        }
-        
-        characterController.Move(moveDirection * Time.deltaTime);
-
-        
-        if (dodgeCharges < maxDodgeCharges && dodgesCharging == false)
-        {
-            dodgesCharging = true;
-        }
-        else 
-        {
-            if (dodgeCooldownStartTime == 0 && dodgesCharging == true)
-            {
-                dodgeCooldownStartTime = Time.time;
-            }
-            else
-            {
-                if(dodgesCharging == true)
+                if (yAxisCheck > yAxisFloorForGravityBoostToSliding)
                 {
-                    timeSinceLastDodge = Time.time - dodgeCooldownStartTime;
-                    if (timeSinceLastDodge > dodgeCooldown)
+                    if (Input.GetKey(KeyCode.LeftControl) && canMove && characterController.isGrounded)
                     {
-                        dodgeCharges += 1;
-                        timeSinceLastDodge = 0;
-                        dodgeCooldownStartTime = 0;
-                        if(dodgeCharges == maxDodgeCharges)
-                        {
-                            dodgesCharging = false;
-                        }
+                        walkSpeed = slideBoostSpeed;
+                        isMovingNegativeOnYAxis = true;
                     }
                 }
-               
-            }
-        }
-
-        if (Input.GetKeyDown(KeyCode.LeftShift) && dodgeCharges > 0 && isDodging == false)
-        {
-            walkSpeed = dodgeSpeed;
-            dodgeCharges -= 1;
-            dodgeStartTime = Time.time;
-            isDodging = true;
-            isInvincible = true;
-            maintainSpeed = true;
-        }
-        else
-        {
-            if (timeSpentDodging < timeDodgingFor && isDodging)
-            {
-                walkSpeed = dodgeSpeed;
-                timeSpentDodging = Time.time - dodgeStartTime;
-
-                if (Input.GetKey(KeyCode.Space) && isDodging && groundedAtStartOfFrame)
-                {
-                    maintainSpeed = true;
-                }
             }
             else
+            {
+                isMovingNegativeOnYAxis = false;
+            }
+
+            yAxisCheck = playerTransform.transform.position.y;
+
+
+            if (Input.GetKeyDown(KeyCode.LeftControl))
             {
                 if (characterController.isGrounded)
                 {
-                    maintainSpeed = false;
-                }
-                if (maintainSpeed == true)
-                {
-                    isInvincible = false;
-                    walkSpeed = dodgeSpeed;
-                }
-                if (timeSpentDodging >= timeDodgingFor && isDodging && maintainSpeed == false)
-                {
-                    walkSpeed = staticWalkSpeed;
-                    timeSpentDodging = 0;
-                    isDodging = false;
-                    isInvincible = false;
+                    startTime = Time.time;
+                    isBoosted = true;
                 }
             }
-        }
+
+            if (isBoosted == true && isMovingNegativeOnYAxis == false && isDodging == false)
+            {
+                timeSinceStarted = Time.time - startTime;
+
+                percentageComplete = Mathf.Lerp(timeSinceStarted, endTime, lerpInterval);
+
+                walkSpeed = slideBoostSpeed + ((slideBoostSpeed - staticWalkSpeed) * -percentageComplete);
+                if (timeSinceStarted >= endTime)
+                {
+                    isBoosted = false;
+                }
+            }
+
+            Vector3 forward = transform.TransformDirection(Vector3.forward);
+
+            Vector3 right = transform.TransformDirection(Vector3.right);
 
 
-        if (canMove)
-        {
+            float curSpeedX = canMove ? (walkSpeed) * Input.GetAxis("Vertical") : 0;
 
-            rotationX += -Input.GetAxis("Mouse Y") * lookSpeed;
+            float curSpeedY = canMove ? (walkSpeed) * Input.GetAxis("Horizontal") : 0;
 
-            rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
+            float movementDirectionY = moveDirection.y;
 
-            playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0, 0);
+            moveDirection = (forward * curSpeedX) + (right * curSpeedY);
 
-            transform.rotation *= Quaternion.Euler(0, Input.GetAxis("Mouse X") * lookSpeed, 0);
+
+            if (Input.GetKeyDown(KeyCode.Space) && canMove && amountOfJumps < staticAmountOfJumps)
+            {
+
+                moveDirection.y = jumpPower;
+                amountOfJumps++;
+            }
+            else
+            {
+                moveDirection.y = movementDirectionY;
+            }
+
+
+            if (!characterController.isGrounded)
+            {
+
+                moveDirection.y -= gravity * Time.deltaTime;
+
+            }
+
+            if (Input.GetKey(KeyCode.LeftControl) && canMove)
+            {
+
+                characterController.height = crouchHeight;
+
+            }
+            else
+            {
+
+                characterController.height = defaultHeight;
+
+                walkSpeed = staticWalkSpeed;
+
+            }
+
+            characterController.Move(moveDirection * Time.deltaTime);
+
+
+            if (dodgeCharges < maxDodgeCharges && dodgesCharging == false)
+            {
+                dodgesCharging = true;
+            }
+            else
+            {
+                if (dodgeCooldownStartTime == 0 && dodgesCharging == true)
+                {
+                    dodgeCooldownStartTime = Time.time;
+                }
+                else
+                {
+                    if (dodgesCharging == true)
+                    {
+                        dodgeCharging();
+                    }
+
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftShift) && dodgeCharges > 0 && isDodging == false)
+            {
+                walkSpeed = dodgeSpeed;
+                dodgeCharges -= 1;
+                dodgeStartTime = Time.time;
+                isDodging = true;
+                isInvincible = true;
+                maintainSpeed = true;
+            }
+            else
+            {
+                if (timeSpentDodging < timeDodgingFor && isDodging)
+                {
+                    walkSpeed = dodgeSpeed;
+                    timeSpentDodging = Time.time - dodgeStartTime;
+
+                    if (Input.GetKey(KeyCode.Space) && isDodging && groundedAtStartOfFrame)
+                    {
+                        maintainSpeed = true;
+                    }
+                }
+                else
+                {
+                    if (characterController.isGrounded)
+                    {
+                        maintainSpeed = false;
+                    }
+                    if (maintainSpeed == true)
+                    {
+                        isInvincible = false;
+                        walkSpeed = dodgeSpeed;
+                    }
+                    if (timeSpentDodging >= timeDodgingFor && isDodging && maintainSpeed == false)
+                    {
+                        walkSpeed = staticWalkSpeed;
+                        timeSpentDodging = 0;
+                        isDodging = false;
+                        isInvincible = false;
+                    }
+                }
+            }
+
+
+            if (canMove)
+            {
+
+                rotationX += -Input.GetAxis("Mouse Y") * lookSpeed;
+
+                rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
+
+                playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0, 0);
+
+                transform.rotation *= Quaternion.Euler(0, Input.GetAxis("Mouse X") * lookSpeed, 0);
+
+            }
 
         }
 
     }
-
-}
