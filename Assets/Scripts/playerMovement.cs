@@ -11,6 +11,7 @@ public class playerMovement : MonoBehaviour
 {
     //General movement variables
     public Camera playerCamera;
+    public chargesUi chargesUi;
 
     public float walkSpeed = 12f;
 
@@ -26,7 +27,7 @@ public class playerMovement : MonoBehaviour
     //Sliding
     private float startTime;
     private float endTime = 1f;
-    private float lerpInterval = 0; //Not sure if this needs to be public
+    private float lerpInterval = 0;
     private float timeSinceStarted;
     private float percentageComplete;
     private bool isBoosted = false;
@@ -45,8 +46,8 @@ public class playerMovement : MonoBehaviour
 
     public bool isInvincible;
 
-    public float maxDodgeCharges = 3; //Keeping as public variable for later when I rework chargesUi.cs
-    public float dodgeCharges;
+    public float maxDodgeCharges = 3; //Keeping as public variable for later when I rework chargesUi.cs, also make int at some point
+    public float dodgeCharges; //make int at some point
 
     private float timeSinceLastDodge = 0;
     private float dodgeCooldownStartTime = 0;
@@ -97,6 +98,7 @@ public class playerMovement : MonoBehaviour
             {
                 dodgesCharging = false;
             }
+            chargesUi.updateUI(dodgeCharges);
         }
     }
     public void Update()
@@ -229,6 +231,7 @@ public class playerMovement : MonoBehaviour
             isDodging = true;
             isInvincible = true;
             maintainSpeed = true;
+            chargesUi.updateUI(dodgeCharges);
         }
         else
         {

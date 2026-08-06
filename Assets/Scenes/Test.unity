@@ -399,6 +399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   ItemEffects: {fileID: 1952946171}
+  item: {fileID: 0}
   occupied: 0
   active: 1
 --- !u!114 &177724554
@@ -620,6 +621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   ItemEffects: {fileID: 1952946171}
+  item: {fileID: 0}
   occupied: 0
   active: 0
 --- !u!114 &256676436
@@ -4621,6 +4623,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   ItemEffects: {fileID: 1952946171}
+  item: {fileID: 0}
   occupied: 0
   active: 1
 --- !u!114 &822192335
@@ -5987,6 +5990,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   ItemEffects: {fileID: 1952946171}
+  item: {fileID: 0}
   occupied: 0
   active: 0
 --- !u!114 &1040036304
@@ -8344,6 +8348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   ItemEffects: {fileID: 1952946171}
+  item: {fileID: 0}
   occupied: 0
   active: 1
 --- !u!114 &1513387972
@@ -9734,6 +9739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   ItemEffects: {fileID: 1952946171}
+  item: {fileID: 0}
   occupied: 0
   active: 0
 --- !u!114 &1734323227
@@ -10690,6 +10696,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerCamera: {fileID: 479786332}
+  chargesUi: {fileID: 200071476}
   walkSpeed: 12
   staticWalkSpeed: 15
   slideBoostSpeed: 40

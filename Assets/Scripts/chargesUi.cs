@@ -29,23 +29,22 @@ public class chargesUi : MonoBehaviour
     }
 
 
-    public void Update()
+    public void updateUI(float dodgeCharges)
     {
-        dodgeCharges = playerMovement.dodgeCharges;
         switch (dodgeCharges)
         {
             case 0:
                 dodgeChargeBar0Transform.sizeDelta = sizeOfBarsWhileInvisible;
                 break;
             case 1:
-                if(dodgeChargeBar0Transform.sizeDelta == sizeOfBarsWhileInvisible)
+                if (dodgeChargeBar0Transform.sizeDelta == sizeOfBarsWhileInvisible)
                 {
                     dodgeChargeBar0Transform.sizeDelta = sizeOfBars;
                 }
                 dodgeChargeBar1Transform.sizeDelta = sizeOfBarsWhileInvisible;
                 break;
             case 2:
-                if(dodgeChargeBar1Transform.sizeDelta == sizeOfBarsWhileInvisible || dodgeChargeBar1Transform.sizeDelta == sizeOfBarsWhileInvisible)
+                if (dodgeChargeBar1Transform.sizeDelta == sizeOfBarsWhileInvisible || dodgeChargeBar1Transform.sizeDelta == sizeOfBarsWhileInvisible)
                 {
                     dodgeChargeBar0Transform.sizeDelta = sizeOfBars;
                     dodgeChargeBar1Transform.sizeDelta = sizeOfBars;
@@ -53,7 +52,7 @@ public class chargesUi : MonoBehaviour
                 dodgeChargeBar2Transform.sizeDelta = sizeOfBarsWhileInvisible;
                 break;
             case 3:
-                if(dodgeChargeBar2Transform.sizeDelta == sizeOfBarsWhileInvisible)
+                if (dodgeChargeBar2Transform.sizeDelta == sizeOfBarsWhileInvisible)
                 {
                     dodgeChargeBar2Transform.sizeDelta = sizeOfBars;
                 }

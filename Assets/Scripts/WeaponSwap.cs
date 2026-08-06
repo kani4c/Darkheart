@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class WeaponSwap : MonoBehaviour
@@ -11,9 +12,11 @@ public class WeaponSwap : MonoBehaviour
     private Transform gunStorageTransform;
     private weapon gunInUseWeaponScript;
     private List<Transform> gunStorageArray = new List<Transform>();
+    private KeyCode lastWeaponSwappedTo;
 
     private void Awake()
     {
+        lastWeaponSwappedTo = KeyCode.Alpha1;
         gunStorageTransform = gunStorage.transform;
         gunInUseWeaponScript = gunInUse.GetComponent<weapon>();
 
@@ -32,95 +35,70 @@ public class WeaponSwap : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            if (gunStorageArray[0] != null)
-            {
-                swapToGun(gunStorageArray[0]);
-            }
+            swapToGun(gunStorageArray[0], 0, KeyCode.Alpha1);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            if (gunStorageArray[1] != null)
-            {
-                swapToGun(gunStorageArray[1]);
-            }
+            swapToGun(gunStorageArray[1], 1, KeyCode.Alpha2);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            if (gunStorageArray[2] != null)
-            {
-                swapToGun(gunStorageArray[2]); ;
-            }
+            swapToGun(gunStorageArray[2], 2, KeyCode.Alpha3);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            if (gunStorageArray[3] != null)
-            {
-                swapToGun(gunStorageArray[3]); ;
-            }
+            swapToGun(gunStorageArray[3], 3, KeyCode.Alpha4);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha5))
         {
-            if (gunStorageArray[4] != null)
-            {
-                swapToGun(gunStorageArray[4]);
-            }
+            swapToGun(gunStorageArray[4], 4, KeyCode.Alpha5);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha6))
         {
-            if (gunStorageArray[5] != null)
-            {
-                swapToGun(gunStorageArray[5]);
-            }
+            swapToGun(gunStorageArray[5], 5, KeyCode.Alpha6);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha7))
         {
-            if (gunStorageArray[6] != null)
-            {
-                swapToGun(gunStorageArray[6]);
-            }
+            swapToGun(gunStorageArray[6], 6, KeyCode.Alpha7);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha8))
         {
-            if (gunStorageArray[7] != null)
-            {
-                swapToGun(gunStorageArray[7]);
-            }
+            swapToGun(gunStorageArray[7], 7, KeyCode.Alpha8);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha9))
         {
-            if (gunStorageArray[8] != null)
-            {
-                swapToGun(gunStorageArray[8]);
-            }
+            swapToGun(gunStorageArray[8], 8, KeyCode.Alpha9);
         }
     }
 
-    private void SwapValues(weapon gunReference)
+    private void swapToGun(Transform gunObject, int index, KeyCode input)
     {
-        gunInUseWeaponScript.damage = gunReference.damage;
-        gunInUseWeaponScript.timeBetweenShooting = gunReference.timeBetweenShootingStatic;
-        gunInUseWeaponScript.spread = gunReference.spread;
-        gunInUseWeaponScript.range = gunReference.range;
-        gunInUseWeaponScript.reloadTime = gunReference.reloadTime;
-        gunInUseWeaponScript.magazineSize = gunReference.magazineSize;
-        gunInUseWeaponScript.bulletsLeft = gunInUseWeaponScript.magazineSize;
-        gunInUseWeaponScript.bulletsPerTap = gunReference.bulletsPerTap;
-        gunInUseWeaponScript.allowButtonHold = gunReference.allowButtonHold;
-        ammoUI.UpdateUi();
-    }
-
-    private void swapToGun(Transform gunObject)
-    {
-        weapon gun = gunObject.GetComponent<weapon>();
-        SwapValues(gun);
-        confidence.InitializeFireRate(gun.timeBetweenShootingStatic);
+        if(lastWeaponSwappedTo != input)
+        {
+            lastWeaponSwappedTo = input;
+            if (gunStorageArray[index] != null)
+            {
+                weapon gun = gunObject.GetComponent<weapon>();
+                gunInUseWeaponScript.damage = gun.damage;
+                gunInUseWeaponScript.timeBetweenShooting = gun.timeBetweenShootingStatic;
+                gunInUseWeaponScript.spread = gun.spread;
+                gunInUseWeaponScript.range = gun.range;
+                gunInUseWeaponScript.reloadTime = gun.reloadTime;
+                gunInUseWeaponScript.magazineSize = gun.magazineSize;
+                gunInUseWeaponScript.bulletsLeft = gunInUseWeaponScript.magazineSize;
+                gunInUseWeaponScript.bulletsPerTap = gun.bulletsPerTap;
+                gunInUseWeaponScript.allowButtonHold = gun.allowButtonHold;
+                ammoUI.UpdateUi();
+                confidence.InitializeFireRate(gun.timeBetweenShootingStatic);
+            }
+        }
     }
 }
