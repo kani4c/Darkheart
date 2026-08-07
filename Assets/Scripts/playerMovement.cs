@@ -142,6 +142,7 @@ public class playerMovement : MonoBehaviour
             }
         }
 
+        //This stupid fucking chimp code leads to the walkspeed being the boost speed when the decay ends
         if (isBoosted == true && isMovingNegativeOnYAxis == false && isDodging == false)
         {
             timeSinceStarted = Time.time - startTime;
@@ -188,9 +189,6 @@ public class playerMovement : MonoBehaviour
 
         }
 
-        //This code fucking sucks and only works once.
-        //I made it in like 10 minutes and its supposed to make the camera Y equal the crouch height
-        //Make this shit work right and make it have proper variables future me
         if (Input.GetKey(KeyCode.LeftControl) && canMove)
         {
             characterController.height = crouchHeight;
@@ -200,9 +198,7 @@ public class playerMovement : MonoBehaviour
         {
             playerCamera.transform.localPosition = cameraStandingHeight;
             characterController.height = defaultHeight;
-
             walkSpeed = staticWalkSpeed;
-
         }
 
         characterController.Move(moveDirection * Time.deltaTime);

@@ -2777,6 +2777,7 @@ MonoBehaviour:
   ammoUI: {fileID: 1222097300}
   confidence: {fileID: 1952946168}
   gunInUse: {fileID: 562028029}
+  gunInUseMesh: {fileID: 1938650508}
   gunStorage: {fileID: 645614114}
 --- !u!1 &570352129
 GameObject:
@@ -5413,7 +5414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
       propertyPath: m_Name
-      value: gunmesh
+      value: gunmeshSniper
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7834,6 +7835,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5754084199372789682, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -1550514412580984892, guid: dc045acffee00ad419079642a0ad0ab4, type: 3}
     - target: {fileID: 919132149155446097, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
       propertyPath: m_Name
       value: Sniper
@@ -10617,6 +10622,11 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!33 &1938650508 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: -5754084199372789682, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
+  m_PrefabInstance: {fileID: 1721134513}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1952946167
 GameObject:
   m_ObjectHideFlags: 0
@@ -10966,7 +10976,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 41fdfa2d11c203b4bb5d243994fd0b53, type: 3}
       propertyPath: m_Name
-      value: gunmesh
+      value: gunmeshPistol
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

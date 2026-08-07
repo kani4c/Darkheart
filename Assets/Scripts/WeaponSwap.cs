@@ -8,6 +8,7 @@ public class WeaponSwap : MonoBehaviour
     public AmmoUI ammoUI;
     public confidence confidence;
     public GameObject gunInUse;
+    public MeshFilter gunInUseMesh;
     public GameObject gunStorage;
     private Transform gunStorageTransform;
     private weapon gunInUseWeaponScript;
@@ -87,6 +88,7 @@ public class WeaponSwap : MonoBehaviour
             if (gunStorageArray[index] != null)
             {
                 weapon gun = gunObject.GetComponent<weapon>();
+                gunInUseMesh.mesh = gunObject.GetComponent<MeshFilter>().mesh;
                 gunInUseWeaponScript.damage = gun.damage;
                 gunInUseWeaponScript.timeBetweenShooting = gun.timeBetweenShootingStatic;
                 gunInUseWeaponScript.spread = gun.spread;
