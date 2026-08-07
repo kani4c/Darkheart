@@ -24,6 +24,9 @@ public class playerMovement : MonoBehaviour
     public float defaultHeight = 2f;
     public float crouchHeight = 1f;
 
+    private Vector3 cameraStandingHeight = new Vector3(0, 1.31f);
+    private Vector3 cameraCrouchHeight;
+
     //Sliding
     private float startTime;
     private float endTime = 1f;
@@ -74,8 +77,8 @@ public class playerMovement : MonoBehaviour
     public bool canMove = true;
 
     void Start()
-
     {
+        cameraCrouchHeight = new Vector3(0, crouchHeight);
 
         dodgeCharges = maxDodgeCharges;
 
@@ -191,12 +194,11 @@ public class playerMovement : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftControl) && canMove)
         {
             characterController.height = crouchHeight;
-            playerCamera.transform.localPosition = new Vector3(playerCamera.transform.localPosition.x, crouchHeight);
+            playerCamera.transform.localPosition = cameraCrouchHeight;
         }
-
         else
         {
-
+            playerCamera.transform.localPosition = cameraStandingHeight;
             characterController.height = defaultHeight;
 
             walkSpeed = staticWalkSpeed;
