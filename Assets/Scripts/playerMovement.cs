@@ -185,12 +185,15 @@ public class playerMovement : MonoBehaviour
 
         }
 
+        //This code fucking sucks and only works once.
+        //I made it in like 10 minutes and its supposed to make the camera Y equal the crouch height
+        //Make this shit work right and make it have proper variables future me
         if (Input.GetKey(KeyCode.LeftControl) && canMove)
         {
-
             characterController.height = crouchHeight;
-
+            playerCamera.transform.localPosition = new Vector3(playerCamera.transform.localPosition.x, crouchHeight);
         }
+
         else
         {
 
