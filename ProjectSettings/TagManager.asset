@@ -11,6 +11,7 @@ TagManager:
   - invisibleUIOnAwake
   - Gun 1
   - Gun 2
+  - itemSlot
   layers:
   - Default
   - TransparentFX

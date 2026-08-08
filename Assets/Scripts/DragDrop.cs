@@ -1,6 +1,8 @@
 //Credit to Code Monkey for initial script
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 
 public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
@@ -38,6 +40,7 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     {
         canvasGroup.alpha = transparencyWhenEndingDrag;
         canvasGroup.blocksRaycasts = true;
+        Debug.Log(findClosestTarget("itemSlot"));
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -49,4 +52,13 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     {
         rectTransform.position = savedPosition;
     }
+
+    GameObject findClosestTarget(string Target)
+    {
+        Vector3 position = transform.position;
+        return GameObject.FindGameObjectsWithTag(Target)
+            .OrderBy(o => (o.transform.position - position).sqrMagnitude)
+            .FirstOrDefault();
+    }
+
 }
