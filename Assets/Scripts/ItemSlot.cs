@@ -18,7 +18,7 @@ public class ItemSlot : MonoBehaviour, IDropHandler
                 item = eventData.pointerDrag;
                 item.GetComponent<RectTransform>().anchoredPosition = GetComponent<RectTransform>().anchoredPosition;
                 item.GetComponent<DragDrop>().occupyingSlot = true;
-                occupied = true;
+                //occupied = true; //This will always evaluate to true whenever something is dragged, fix this so that it is only when the item drops into place
             }
 
             if (active)

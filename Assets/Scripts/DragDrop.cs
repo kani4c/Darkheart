@@ -40,7 +40,11 @@ public class DragDrop : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, I
     {
         canvasGroup.alpha = transparencyWhenEndingDrag;
         canvasGroup.blocksRaycasts = true;
-        Debug.Log(findClosestTarget("itemSlot"));
+        if (findClosestTarget("itemSlot").transform.GetComponent<ItemSlot>().occupied)
+        {
+            Debug.Log(findClosestTarget("itemSlot").transform.GetComponent<ItemSlot>().occupied);
+            transform.position = savedPosition;
+        }
     }
 
     public void OnPointerDown(PointerEventData eventData)

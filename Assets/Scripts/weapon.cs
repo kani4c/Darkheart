@@ -9,7 +9,7 @@ public class weapon : MonoBehaviour
     public float timeBetweenShooting, spread, range, reloadTime, timeBetweenShots;
     public float timeBetweenShootingStatic;
     public int magazineSize, bulletsPerTap;
-    public bool allowButtonHold;
+    public bool allowButtonHold, isProjectileBased;
     public int bulletsLeft; //Public because of ammo UI
     private int bulletsShot;
 
@@ -92,15 +92,18 @@ public class weapon : MonoBehaviour
         //Calculate direction with spread
         Vector3 direction = fpsCam.transform.forward + new Vector3(x, y, 0);
 
-
-        if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range))
+        if (isProjectileBased)
         {
-            if (rayHit.collider.CompareTag("Enemy"))
-            {
-                rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
-            }
+
         }
-        RaycastLineRender(rayHit.point);
+        else
+        {
+            if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range))
+            {
+                damageEnemy(false);
+            }
+            RaycastLineRender(rayHit.point);
+        }
 
         bulletsLeft--;
         bulletsShot--;
@@ -124,6 +127,22 @@ public class weapon : MonoBehaviour
         bulletsLeft = magazineSize;
         reloading = false;
         ammoUiScript.UpdateUi();
+    }
+
+    //Deconstruct this method, its unessecary and does repetitive logic calls when that evaluation is already done in Shoot()
+    private void damageEnemy(bool isProjectileBased)
+    {
+        if (isProjectileBased)
+        {
+            //collision damage code thingamajigy goes here
+        }
+        else
+        {
+            if (rayHit.collider.CompareTag("Enemy"))
+            {
+                rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
+            }
+        }
     }
 
     private void RaycastLineRender(Vector3 endPoint) //i fucking hate linerender this shit sucks
