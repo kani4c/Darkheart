@@ -18,11 +18,16 @@ public class weapon : MonoBehaviour
     private float timeReloading;
     private float reloadStartTime;
 
+    public float projectileForwardMomentum;
+    public float projectileUpwardMomentum;
+
     public confidence confidenceScript;
     public Camera fpsCam;
     public Transform attackPoint;
     public RaycastHit rayHit;
     public LayerMask whatIsEnemy;
+    public GameObject projectile;
+
 
     public Color raycastColor;
     public Material raycastTexture;
@@ -94,13 +99,21 @@ public class weapon : MonoBehaviour
 
         if (isProjectileBased)
         {
-
+            //Same code from enemyAI, can we make this a general function?
+            Rigidbody rb = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
+            rb.AddForce(transform.forward * projectileForwardMomentum, ForceMode.Impulse);
+            rb.AddForce(transform.up * projectileUpwardMomentum, ForceMode.Impulse);
+            projectileAge projectileScript = rb.GetComponent<projectileAge>();
+            projectileScript.enemyDamage = damage;
         }
         else
         {
             if (Physics.Raycast(fpsCam.transform.position, fpsCam.transform.forward, out rayHit, range))
             {
-                damageEnemy(false);
+                if (rayHit.collider.CompareTag("Enemy"))
+                {
+                    rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
+                }
             }
             RaycastLineRender(rayHit.point);
         }
@@ -127,22 +140,6 @@ public class weapon : MonoBehaviour
         bulletsLeft = magazineSize;
         reloading = false;
         ammoUiScript.UpdateUi();
-    }
-
-    //Deconstruct this method, its unessecary and does repetitive logic calls when that evaluation is already done in Shoot()
-    private void damageEnemy(bool isProjectileBased)
-    {
-        if (isProjectileBased)
-        {
-            //collision damage code thingamajigy goes here
-        }
-        else
-        {
-            if (rayHit.collider.CompareTag("Enemy"))
-            {
-                rayHit.collider.GetComponent<enemyAI>().TakeDamage(damage);
-            }
-        }
     }
 
     private void RaycastLineRender(Vector3 endPoint) //i fucking hate linerender this shit sucks
