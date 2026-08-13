@@ -100,10 +100,10 @@ public class weapon : MonoBehaviour
         if (isProjectileBased)
         {
             //Same code from enemyAI, can we make this a general function?
-            Rigidbody rb = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
-            rb.AddForce(transform.forward * projectileForwardMomentum, ForceMode.Impulse);
-            rb.AddForce(transform.up * projectileUpwardMomentum, ForceMode.Impulse);
-            projectileAge projectileScript = rb.GetComponent<projectileAge>();
+            Rigidbody rigidBody = Instantiate(projectile, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
+            rigidBody.AddForce(transform.forward * projectileForwardMomentum, ForceMode.Impulse);
+            rigidBody.AddForce(transform.up * projectileUpwardMomentum, ForceMode.Impulse);
+            projectileAge projectileScript = rigidBody.GetComponent<projectileAge>();
             projectileScript.enemyDamage = damage;
         }
         else
